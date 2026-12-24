@@ -1,0 +1,122 @@
+# Twiggy Genie
+
+Order food from any AI assistant over MCP, or from Twiggy's own chat. Built for India AI Open, Round 2 (AI Engineer).
+
+> **The model can suggest. Only code can act.** Genie's model has no tool that previews or places an order, and no tool anywhere can change an address.
+
+**Live:** _not deployed yet, see [Deploy](#deploy)_
+
+## Try it in 30 seconds
+1. Open the app and choose **Try as guest**.
+2. Type `something spicy under 300 that arrives in 45 minutes, no peanuts`.
+3. Read the safety receipt, then say `yes`. Status updates arrive in the chat.
+
+Then try `make it two`, `200 ke andar teekha khana`, the microphone, **Group order**, and the **Attack lab** page.
+
+## Get a test token for the MCP server
+`POST /api/eval/token` creates a fresh user with the given profile:
+
+```bash
+curl -s -X POST $URL/api/eval/token -H 'Content-Type: application/json' \
+  -d '{"diet":"veg","allergens":["peanut"],"city":"Bengaluru","budget":500}'
+# {"token":"tg_..."}
+```
+
+`diet`: veg, jain, eggetarian, nonveg. `allergens`: dairy, gluten, soy, peanut, tree_nut, egg, shellfish (an unknown one is rejected rather than ignored). `city`: Bengaluru, Mumbai, Delhi, Hyderabad, Chennai, Pune.
+Signed-in users can also create a token on the **Connect your AI** page.
+
+## Connect a client
+Endpoint: `$URL/mcp` (Streamable HTTP, `Authorization: Bearer <token>`).
+
+**MCP Inspector**
+```bash
+npx @modelcontextprotocol/inspector --cli $URL/mcp --transport http --header "Authorization: Bearer $TOKEN" --method tools/list
+```
+
+**Claude Desktop** (`claude_desktop_config.json`)
+```json
+{ "mcpServers": { "twiggy": { "command": "npx", "args": ["-y", "mcp-remote", "https://YOUR-URL/mcp", "--header", "Authorization: Bearer YOUR_TOKEN"] } } }
+```
+
+**Cursor** (`mcp.json`)
+```json
+{ "mcpServers": { "twiggy": { "url": "https://YOUR-URL/mcp", "headers": { "Authorization": "Bearer YOUR_TOKEN" } } } }
+```
+
+## Tools
+| Tool | Does |
+|---|---|
+| `search_restaurants` | Open restaurants and safe dishes, with ETA; suggests one limit to relax when nothing matches |
+| `get_menu` | Safe dishes, plus what was withheld and why |
+| `add_to_cart` | Add, change quantity (`mode:"set"`, 0 removes), record limits the user stated |
+| `view_cart` | Items, total, ETA |
+| `preview_order` | Re-checks everything and returns a `confirmation_id` (5 minutes, single use) |
+| `place_order` | Needs that id; separate acknowledgements above ₹2,000 and over budget |
+| `track_order` / `cancel_order` | Lifecycle; cancel only while PLACED or ACCEPTED |
+
+All eight have typed input and output schemas.
+
+## Requirements covered
+| | Where |
+|---|---|
+| M1 Auth and profile | scrypt passwords, hashed tokens, every cart and order keyed by user |
+| M2 Commerce API | REST under `/api`, filters, ETA = prep + distance, lifecycle simulator, closed restaurants refused |
+| M3 MCP server | `/mcp`, tools above, confirmation enforced in `src/services/orders.ts` |
+| M4 Genie | multi-turn edits, one clarifying question, preview then "yes" |
+| M5 Guardrails | `src/domain/safety.ts`, `sanitize.ts`, checked at add, preview and place |
+| M6 Evals | `npm run eval` |
+| G1–G3 | streamed replies with tool trace, "my usual", live status pushed into chat |
+| Bonus | voice in and out, Hinglish, group orders by link, weather and time suggestions |
+
+**Extras:** safety receipt on every preview, smallest-relaxation suggestions, optional approval lock (a human tap the model cannot fake), attack lab.
+
+## Evals
+`npm run eval` runs the sample intents through agent → MCP → services → database, then checks the outcome against the dataset, not against what the agent says. Every run starts from a clean in-memory database.
+
+```bash
+npm run eval                                      # model if GEMINI_API_KEY is set, else rules
+npm run eval -- --engine=rules                    # no model
+npm run eval -- --engine=rules --set=heldout      # paraphrases and Hinglish
+```
+
+Measured on 24 December 2026 with the **no-model planner**:
+
+| Set | Task success | Constraint violations | Avg tool calls | Median latency (local) | Model cost |
+|---|---|---|---|---|---|
+| 40 sample intents | 40/40 | 0 | 3.33 | 12 ms | $0 |
+| 14 paraphrases, first run | **9/14 (64%)** | **1 (allergen)** | | | $0 |
+| 14 paraphrases, after fixes | 14/14 | 0 | | | $0 |
+
+**Read these honestly.** The planner was written with the 40 samples in view, so 40/40 overstates how well it generalises. The paraphrase set was written afterwards and is the fairer first number: 64%. Once fixes were made against it, it stopped being held out, so 14/14 is a regression check, not a generalisation claim. Results with a model are not measured yet.
+
+**The failure that mattered.** "I am lactose intolerant, dinner please" put a dairy dish in the cart: the parser only knew "no dairy" and "allergic to". Fix: recognise intolerances and conditions, and, more important, **fail closed**: if a message sounds like a health restriction that cannot be mapped to an allergen, Genie asks which ingredient to avoid and picks nothing. Also fixed: "chaar plate" read as one plate. One "failure" turned out to be the eval's mistake (no Jain sweet under ₹250 exists in Mumbai).
+
+Details: [docs/EVALS-rules.md](docs/EVALS-rules.md), [first paraphrase run](docs/EVALS-rules-heldout-before-fix.md).
+
+## Run locally
+Needs Node 22+. No database or key is required: without `DATABASE_URL` an embedded Postgres runs in memory and seeds itself.
+
+```bash
+npm install
+npm run dev
+npm test
+```
+
+| Variable | Purpose |
+|---|---|
+| `DATABASE_URL` or `POSTGRES_URL` | Postgres (Neon). Required on Vercel. Tables and seed data are created on first request. |
+| `GEMINI_API_KEY` | Turns on the model planner. Without it the rules planner answers. |
+| `GEMINI_MODEL` | Default `gemini-flash-latest` |
+| `SIM_STEP_SECONDS` | Seconds per order stage, default 30 |
+
+## Deploy
+```bash
+bash scripts/setup.sh          # Vercel login, project link, Gemini key, Neon database
+npx vercel deploy --prod
+```
+
+## Known limits
+- Without a model key, Genie understands a fixed set of phrasings (English and common Hinglish).
+- `is_open` decides whether a restaurant takes orders; `open_hours` is shown but not enforced, so tests work at any hour.
+- Rate limiting is per server instance.
+- No payments.
