@@ -1,7 +1,9 @@
-import { createHash, randomBytes, randomUUID, scryptSync, timingSafeEqual } from "node:crypto";
+import { createHash, randomBytes, randomUUID } from "node:crypto";
 import { query } from "../db";
+import { demoProfile } from "../db/demo";
 import { CITY_CENTRES } from "../domain/geo";
 import { AppError, type Allergen, type City, type Diet, type User } from "../domain/types";
+import { hashPassword, verifyPassword } from "./password";
 
 export interface NewUser {
   diet: Diet;
@@ -18,16 +20,6 @@ export interface NewUser {
 }
 
 const sha = (s: string) => createHash("sha256").update(s).digest("hex");
-
-function hashPassword(password: string) {
-  const salt = randomBytes(16).toString("hex");
-  return `${salt}:${scryptSync(password, salt, 32).toString("hex")}`;
-}
-
-function verifyPassword(password: string, stored: string) {
-  const [salt, hash] = stored.split(":");
-  return timingSafeEqual(Buffer.from(hash, "hex"), scryptSync(password, salt, 32));
-}
 
 function toUser(row: Record<string, unknown>): User {
   const { password_hash: _p, created_at: _c, ...u } = row;
@@ -72,7 +64,8 @@ export async function logIn(email: string, password: string): Promise<User> {
   if (!row?.password_hash || !verifyPassword(password, row.password_hash as string)) {
     throw new AppError("BAD_LOGIN", "Wrong email or password.", 401);
   }
-  return toUser(row);
+  const demo = demoProfile(email);
+  return demo ? updateProfile(toUser(row), demo) : toUser(row);
 }
 
 /** Only the hash is stored; the raw token is shown once. */

@@ -3,6 +3,7 @@
  * DATABASE_URL is set, and embedded PGlite (in memory) for tests, evals and
  * running the project with zero setup.
  */
+import { seedDemoUsers } from "./demo";
 import { SCHEMA } from "./schema";
 import { seed } from "./seed";
 
@@ -30,6 +31,7 @@ async function connect(): Promise<Db> {
     try {
       for (const statement of SCHEMA) await db.query(statement);
       await seed(db);
+      await seedDemoUsers(db);
       return db;
     } catch (e) {
       if (attempt >= 4) throw e;

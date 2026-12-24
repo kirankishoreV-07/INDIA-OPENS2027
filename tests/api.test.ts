@@ -1,4 +1,6 @@
 import { describe, expect, it } from "vitest";
+import { readFileSync } from "node:fs";
+import { DEMO_PASSWORD, DEMO_USERS } from "../src/db/demo";
 import { handleApi } from "../src/http/api";
 
 const call = async (method: string, path: string, body?: unknown, headers: Record<string, string> = {}) => {
@@ -31,6 +33,20 @@ describe("REST API", () => {
     expect((await call("GET", `orders/${order.data.order_id}`, undefined, { cookie: b.cookie })).status).toBe(404);
     expect((await call("GET", "cart", undefined, { cookie: b.cookie })).data.items).toHaveLength(0);
     expect((await call("GET", "cart")).status).toBe(401);
+  });
+
+  it("has the README's test logins, and restores their profile on each login", async () => {
+    const readme = readFileSync("README.md", "utf8");
+    for (const u of DEMO_USERS) {
+      const login = () => call("POST", "auth/login", { email: u.email, password: DEMO_PASSWORD });
+      expect(readme).toContain(u.email);
+      const first = await login();
+      expect(first.status).toBe(200);
+      await call("PATCH", "profile", { diet: "nonveg", allergens: [] }, { cookie: first.cookie });
+      const { user } = (await call("GET", "profile", undefined, { cookie: (await login()).cookie })).data;
+      expect(user).toMatchObject({ diet: u.diet, allergens: u.allergens, city: u.city, budget: u.budget });
+      expect(JSON.stringify(user)).not.toContain("password");
+    }
   });
 
   it("lets only a signed-in person change the address or approve, never an assistant's token", async () => {

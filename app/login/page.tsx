@@ -56,6 +56,11 @@ export default function Login() {
           </>
         )}
         {mode !== "login" && <ProfileFields value={food} onChange={setFood} />}
+        {mode === "login" && (
+          <p className="muted">
+            Just testing? <button type="button" onClick={() => { setEmail("veg@twiggy.test"); setPassword("twiggy-demo"); }}>Fill in the test login</button>
+          </p>
+        )}
         {error && <p className="bad">{error}</p>}
         <button className="primary" disabled={busy} style={{ width: "100%" }}>{busy ? "One moment…" : mode === "login" ? "Log in" : "Start ordering"}</button>
       </form>

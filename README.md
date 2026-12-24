@@ -27,6 +27,17 @@ The website, Genie's chat and outside AI assistants are three ways in, and all o
 
 Then try `make it two`, `200 ke andar teekha khana`, the microphone, **Group order**, and the **Attack lab** page.
 
+## Test logins
+On the live site, open **Log in** and press **Fill in the test login**, or use one of these. The password for all three is `twiggy-demo`.
+
+| Email | Diet | Allergy | City | Budget |
+|---|---|---|---|---|
+| `veg@twiggy.test` | veg | peanut | Bengaluru | ₹500 |
+| `jain@twiggy.test` | jain | dairy | Mumbai | ₹400 |
+| `nonveg@twiggy.test` | non-veg | shellfish | Chennai | ₹900 |
+
+These accounts are shared and hold no real data. The profile resets at each login; the cart does not. For a private one, use **Try as guest**.
+
 ## Get a test token for the MCP server
 `POST /api/eval/token` creates a fresh user with the given profile:
 
@@ -71,17 +82,20 @@ npx @modelcontextprotocol/inspector --cli $URL/mcp --transport http --header "Au
 
 All eight have typed input and output schemas.
 
-## Requirements covered
-| | Where |
-|---|---|
-| M1 Auth and profile | scrypt passwords, hashed tokens, every cart and order keyed by user |
-| M2 Commerce API | REST under `/api`, filters, ETA = prep + distance, lifecycle simulator, closed restaurants refused |
-| M3 MCP server | `/mcp`, tools above, confirmation enforced in `src/services/orders.ts` |
-| M4 Genie | multi-turn edits, one clarifying question, preview then "yes" |
-| M5 Guardrails | `src/domain/safety.ts`, `sanitize.ts`, checked at add, preview and place |
-| M6 Evals | `npm run eval` |
-| G1–G3 | streamed replies with tool trace, "my usual", live status pushed into chat |
-| Bonus | voice in and out, Hinglish, group orders by link, weather and time suggestions |
+## Feature status
+| Feature | Status | Where, and how it was checked |
+|---|---|---|
+| M1 Auth and profile | Done | scrypt passwords, hashed tokens, every cart and order tied to one user |
+| M2 Commerce API | Done | REST under `/api`: filters, ETA = prep + distance, order simulator, closed restaurants refused |
+| M3 MCP server | Done | `/mcp`, all 8 tools; checked with MCP Inspector. Confirmation enforced in `src/services/orders.ts` |
+| M4 Genie | Done | multi-turn edits, one clarifying question, preview, then "yes" |
+| M5 Guardrails | Done | `src/domain/safety.ts`, `sanitize.ts`; checked at add, preview and place |
+| M6 Evals | Done | `npm run eval`, results below |
+| G1 to G3 | Done | streamed replies with tool trace, "my usual", live order status in the chat |
+| Hinglish, group orders, time and weather ideas | Done | tested on the live site |
+| Voice in and out | Built, not fully tested | needs a browser with speech support, such as Chrome |
+| Claude Desktop and Cursor | Config provided, not tested | see [Connect a client](#connect-a-client); MCP Inspector is the client that was tested |
+| Payments | Not built | outside the brief |
 
 **Extras:** the living thali ([design notes](docs/superpowers/specs/2026-12-24-living-thali-ui.md)), hold to order, safety receipt on every preview, smallest-relaxation suggestions, optional approval lock (a human tap the model cannot fake), attack lab.
 
@@ -131,7 +145,8 @@ Needs Node 22+. No database or key is required: without `DATABASE_URL` an embedd
 
 ```bash
 npm install
-npm run dev
+cp .env.example .env.local   # optional: add keys here
+npm run dev                  # http://localhost:3000
 npm test
 ```
 
@@ -147,6 +162,22 @@ npm test
 bash scripts/setup.sh          # Vercel login, project link, Gemini key, Neon database, deploy
 npx vercel deploy --prod       # later deploys
 ```
+
+## AI usage log
+Most of this code, its tests and its docs were written with **Claude Code**, working from my instructions. The commits carry its co-author line.
+
+| Step | What AI did | What went wrong, and how it was caught |
+|---|---|---|
+| Backend, MCP server, Genie | Designed and wrote them from the brief | An eval showed "I am lactose intolerant" still got a dairy dish. Unknown health limits now stop and ask |
+| Interface | Built a first version, then the living thali after I asked twice for something more original | Checked in a browser against live data |
+| Requirements check | Compared the app with every line of the brief | Found "make it two" could get stuck over a limit, and "swap the paneer" returned more paneer. Both fixed |
+| Gemini | Connected it and ran the evals | The first model name no longer existed. Gemini also misread "do biryani" (two), so code now enforces the quantity |
+| Evals | Wrote the checker | The checker itself was wrong twice; see [Evals](#evals) |
+| Film and diagrams | Wrote the code that films the live site and draws the diagram | The first diagram had the wrong restaurant count; checked against the dataset |
+
+**What I did:** chose the direction, asked for the redesigns, the requirements check, the film and the diagram, signed in to the accounts, and added the keys.
+
+**AI inside the product:** Gemini picks dishes and fills the cart. It has no part in allergy, diet, budget or confirmation checks. Those are plain code with tests.
 
 ## Known limits
 - A free Gemini key allows 15 requests a minute and 500 a day, and one message uses about 3 to 5. Past that, the built-in planner answers.
