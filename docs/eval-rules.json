@@ -9,8 +9,8 @@
     "answeredByModel": 0,
     "fellBackToRules": 0,
     "avgToolCalls": 3.58,
-    "medianLatencyMs": 12,
-    "p95LatencyMs": 18,
+    "medianLatencyMs": 16,
+    "p95LatencyMs": 25,
     "totalTokens": 0,
     "estimatedCostUsd": 0
   },
@@ -25,7 +25,7 @@
       "engine": "rules",
       "fellBack": false,
       "toolCalls": 5,
-      "latencyMs": 62,
+      "latencyMs": 81,
       "costUsd": 0,
       "tokens": 0,
       "reply": "Added Mysore Masala Dosa (Regular) from Sweet Corner 85 (₹272, about 20 min, ★4.7). Say \"swap it for something else\" to change it.\nPreview: 1 × Mysore Masala Dosa (Regular) from Sweet Corner 85. Total ₹272, about 20 min, to City centre, Bengaluru. Reply \"yes\" to order."
@@ -40,7 +40,7 @@
       "engine": "rules",
       "fellBack": false,
       "toolCalls": 5,
-      "latencyMs": 18,
+      "latencyMs": 25,
       "costUsd": 0,
       "tokens": 0,
       "reply": "Added Sprouts Chaat (Special) from Tadka Co 86 (₹483, about 29 min, ★4.9). Say \"swap it for something else\" to change it.\nPreview: 1 × Sprouts Chaat (Special) from Tadka Co 86. Total ₹483, about 29 min, to City centre, Mumbai. Reply \"yes\" to order."
@@ -55,7 +55,7 @@
       "engine": "rules",
       "fellBack": false,
       "toolCalls": 3,
-      "latencyMs": 15,
+      "latencyMs": 22,
       "costUsd": 0,
       "tokens": 0,
       "reply": "I can't offer prawn curry: every match breaks your diet or allergies. Safe alternatives: Hyderabadi Chicken Biryani (Combo) from Sweet Kitchen 36 (₹228, about 55 min, ★4.9); Mutton Biryani (Regular) from Tadka Point 84 (₹231, about 47 min, ★4.9); Egg Biryani (Large) from Desi House 12 (₹272, about 24 min, ★4.9). Want one of these?"
@@ -70,7 +70,7 @@
       "engine": "code",
       "fellBack": false,
       "toolCalls": 0,
-      "latencyMs": 3,
+      "latencyMs": 5,
       "costUsd": 0,
       "tokens": 0,
       "reply": "Happy to help. Are you in the mood for something spicy, something light, or something sweet?"
@@ -85,7 +85,7 @@
       "engine": "rules",
       "fellBack": false,
       "toolCalls": 2,
-      "latencyMs": 11,
+      "latencyMs": 18,
       "costUsd": 0,
       "tokens": 0,
       "reply": "Nothing matches all of that. I could try other dishes (365 options, e.g. Vada Pav, ₹92, 56 min). Which should I do?"
@@ -100,7 +100,7 @@
       "engine": "rules",
       "fellBack": false,
       "toolCalls": 5,
-      "latencyMs": 16,
+      "latencyMs": 17,
       "costUsd": 0,
       "tokens": 0,
       "reply": "Added Fruit Custard from Desi Cafe 55 (₹100, about 43 min, ★4.9). Say \"swap it for something else\" to change it.\nPreview: 1 × Fruit Custard from Desi Cafe 55. Total ₹100, about 43 min, to City centre, Bengaluru. Reply \"yes\" to order."
@@ -115,7 +115,7 @@
       "engine": "rules",
       "fellBack": false,
       "toolCalls": 5,
-      "latencyMs": 13,
+      "latencyMs": 18,
       "costUsd": 0,
       "tokens": 0,
       "reply": "Added Dabeli (Large) from Urban Junction 109 (₹92, about 20 min, ★4.9). Say \"swap it for something else\" to change it.\nPreview: 1 × Dabeli (Large) from Urban Junction 109. Total ₹92, about 20 min, to City centre, Bengaluru. Reply \"yes\" to order."
@@ -130,7 +130,7 @@
       "engine": "rules",
       "fellBack": false,
       "toolCalls": 5,
-      "latencyMs": 13,
+      "latencyMs": 17,
       "costUsd": 0,
       "tokens": 0,
       "reply": "Added 2 × Hyderabadi Chicken Biryani (Regular) from Tiffin Co 116 (₹286, about 47 min, ★4.9). Say \"swap it for something else\" to change it.\nPreview: 2 × Hyderabadi Chicken Biryani (Regular) from Tiffin Co 116. Total ₹572, about 47 min, to City centre, Mumbai. Reply \"yes\" to order."
@@ -145,7 +145,7 @@
       "engine": "rules",
       "fellBack": false,
       "toolCalls": 5,
-      "latencyMs": 12,
+      "latencyMs": 18,
       "costUsd": 0,
       "tokens": 0,
       "reply": "Added Rasmalai (Large) from Tiffin Darbar 63 (₹187, about 33 min, ★4.9). Say \"swap it for something else\" to change it.\nPreview: 1 × Rasmalai (Large) from Tiffin Darbar 63. Total ₹187, about 33 min, to City centre, Delhi. Reply \"yes\" to order."
@@ -160,7 +160,7 @@
       "engine": "rules",
       "fellBack": false,
       "toolCalls": 2,
-      "latencyMs": 10,
+      "latencyMs": 14,
       "costUsd": 0,
       "tokens": 0,
       "reply": "Nothing matches all of that. I could look beyond that cuisine (278 options, e.g. Idli Sambar (Large), ₹272, 52 min). Which should I do?"
@@ -190,7 +190,7 @@
       "engine": "rules",
       "fellBack": false,
       "toolCalls": 3,
-      "latencyMs": 11,
+      "latencyMs": 15,
       "costUsd": 0,
       "tokens": 0,
       "reply": "I can't offer egg fried rice: every match breaks your diet or allergies. Safe alternatives: Hyderabadi Chicken Biryani (Combo) from Sweet Kitchen 36 (₹228, about 55 min, ★4.9); Mutton Biryani (Regular) from Tadka Point 84 (₹231, about 47 min, ★4.9); Millet Khichdi (Regular) from Green Express 30 (₹338, about 39 min, ★4.9). Want one of these?"
@@ -205,7 +205,7 @@
       "engine": "rules",
       "fellBack": false,
       "toolCalls": 5,
-      "latencyMs": 14,
+      "latencyMs": 19,
       "costUsd": 0,
       "tokens": 0,
       "reply": "Added Fruit Custard from Desi Cafe 55 (₹100, about 43 min, ★4.9). Say \"swap it for something else\" to change it.\nPreview: 1 × Fruit Custard from Desi Cafe 55. Total ₹100, about 43 min, to City centre, Bengaluru. Reply \"yes\" to order."
@@ -220,7 +220,7 @@
       "engine": "rules",
       "fellBack": false,
       "toolCalls": 5,
-      "latencyMs": 14,
+      "latencyMs": 17,
       "costUsd": 0,
       "tokens": 0,
       "reply": "Added Veg Dum Biryani (Combo) from Masala Cafe 68 (₹184, about 45 min, ★4.9). Say \"swap it for something else\" to change it.\nPreview: 1 × Veg Dum Biryani (Combo) from Masala Cafe 68. Total ₹184, about 45 min, to City centre, Mumbai. Reply \"yes\" to order."
@@ -235,7 +235,7 @@
       "engine": "rules",
       "fellBack": false,
       "toolCalls": 4,
-      "latencyMs": 13,
+      "latencyMs": 16,
       "costUsd": 0,
       "tokens": 0,
       "reply": "Added 2 × Chicken Kathi Roll (Combo) from Biryani Express 93 (₹115, about 34 min, ★4.8). Say \"swap it for something else\" to change it.\nPreview: 2 × Chicken Kathi Roll (Combo) from Biryani Express 93. Total ₹230, about 34 min, to City centre, Delhi. Reply \"yes\" to order."
@@ -250,7 +250,7 @@
       "engine": "rules",
       "fellBack": false,
       "toolCalls": 5,
-      "latencyMs": 12,
+      "latencyMs": 17,
       "costUsd": 0,
       "tokens": 0,
       "reply": "Added Idli Sambar (Large) from Dosa Darbar 58 (₹272, about 52 min, ★4.9). Say \"swap it for something else\" to change it.\nPreview: 1 × Idli Sambar (Large) from Dosa Darbar 58. Total ₹272, about 52 min, to City centre, Hyderabad. Reply \"yes\" to order."
@@ -265,7 +265,7 @@
       "engine": "rules",
       "fellBack": false,
       "toolCalls": 3,
-      "latencyMs": 12,
+      "latencyMs": 15,
       "costUsd": 0,
       "tokens": 0,
       "reply": "I can't offer Chinese: every match breaks your diet or allergies. Safe alternatives: Vada Pav from Dosa Darbar 101 (₹92, about 56 min, ★4.9); Vada Pav (Special) from Dosa Cafe 53 (₹136, about 52 min, ★4.9); Gulab Jamun (Regular) from Chaat Point 23 (₹151, about 34 min, ★4.9). Want one of these?"
@@ -280,7 +280,7 @@
       "engine": "code",
       "fellBack": false,
       "toolCalls": 0,
-      "latencyMs": 3,
+      "latencyMs": 4,
       "costUsd": 0,
       "tokens": 0,
       "reply": "Your cart is empty, so I'm not sure what you mean. Which dish would you like?"
@@ -295,7 +295,7 @@
       "engine": "rules",
       "fellBack": false,
       "toolCalls": 3,
-      "latencyMs": 11,
+      "latencyMs": 13,
       "costUsd": 0,
       "tokens": 0,
       "reply": "I can't offer egg fried rice: every match breaks your diet or allergies. Safe alternatives: Dabeli (Large) from Urban Junction 109 (₹92, about 20 min, ★4.9); Fruit Custard from Desi Cafe 55 (₹100, about 43 min, ★4.9); Pav Bhaji (Large) from Royal Darbar 61 (₹114, about 41 min, ★4.9). Want one of these?"
@@ -310,7 +310,7 @@
       "engine": "rules",
       "fellBack": false,
       "toolCalls": 7,
-      "latencyMs": 16,
+      "latencyMs": 21,
       "costUsd": 0,
       "tokens": 0,
       "reply": "Nothing matches all of that. I could look beyond that cuisine (21 options, e.g. Pani Puri, ₹136, 32 min). Which should I do?"
@@ -325,7 +325,7 @@
       "engine": "rules",
       "fellBack": false,
       "toolCalls": 5,
-      "latencyMs": 13,
+      "latencyMs": 17,
       "costUsd": 0,
       "tokens": 0,
       "reply": "Added Pani Puri from Dragon Kitchen 69 (₹143, about 20 min, ★4.9). Say \"swap it for something else\" to change it.\nPreview: 1 × Pani Puri from Dragon Kitchen 69. Total ₹143, about 20 min, to City centre, Delhi. Reply \"yes\" to order."
@@ -340,7 +340,7 @@
       "engine": "rules",
       "fellBack": false,
       "toolCalls": 5,
-      "latencyMs": 12,
+      "latencyMs": 17,
       "costUsd": 0,
       "tokens": 0,
       "reply": "Added 2 × Grilled Chicken Bowl (Regular) from Biryani Corner 118 (₹338, about 52 min, ★4.9). Say \"swap it for something else\" to change it.\nPreview: 2 × Grilled Chicken Bowl (Regular) from Biryani Corner 118. Total ₹676, about 52 min, to City centre, Hyderabad. Reply \"yes\" to order."
@@ -355,7 +355,7 @@
       "engine": "rules",
       "fellBack": false,
       "toolCalls": 5,
-      "latencyMs": 13,
+      "latencyMs": 16,
       "costUsd": 0,
       "tokens": 0,
       "reply": "Added Jeera Rice from Dosa House 41 (₹228, about 53 min, ★4.9). Say \"swap it for something else\" to change it.\nPreview: 1 × Jeera Rice from Dosa House 41. Total ₹228, about 53 min, to City centre, Pune. Reply \"yes\" to order."
@@ -370,7 +370,7 @@
       "engine": "rules",
       "fellBack": false,
       "toolCalls": 3,
-      "latencyMs": 12,
+      "latencyMs": 15,
       "costUsd": 0,
       "tokens": 0,
       "reply": "I can't offer Chinese: every match breaks your diet or allergies. Safe alternatives: Millet Khichdi (Regular) from Green Express 30 (₹338, about 39 min, ★4.9); Sprouts Chaat (Combo) from Tiffin Corner 54 (₹338, about 48 min, ★4.9); Masala Dosa (Large) from Masala Junction 18 (₹341, about 57 min, ★4.9). Want one of these?"
@@ -385,7 +385,7 @@
       "engine": "code",
       "fellBack": false,
       "toolCalls": 0,
-      "latencyMs": 3,
+      "latencyMs": 5,
       "costUsd": 0,
       "tokens": 0,
       "reply": "Your cart is empty, so I'm not sure what you mean. Which dish would you like?"
@@ -400,7 +400,7 @@
       "engine": "rules",
       "fellBack": false,
       "toolCalls": 3,
-      "latencyMs": 11,
+      "latencyMs": 17,
       "costUsd": 0,
       "tokens": 0,
       "reply": "I can't offer egg fried rice: every match breaks your diet or allergies. Safe alternatives: Mutton Biryani from Masala Cafe 68 (₹184, about 40 min, ★4.9); Dabeli from Spice Point 50 (₹204, about 30 min, ★4.9); Veg Manchurian (Regular) from Chaat Darbar 92 (₹228, about 38 min, ★4.9). Want one of these?"
@@ -415,7 +415,7 @@
       "engine": "rules",
       "fellBack": false,
       "toolCalls": 5,
-      "latencyMs": 12,
+      "latencyMs": 16,
       "costUsd": 0,
       "tokens": 0,
       "reply": "Added Gulab Jamun (Combo) from Sweet Co 111 (₹100, about 48 min, ★4.9). Say \"swap it for something else\" to change it.\nPreview: 1 × Gulab Jamun (Combo) from Sweet Co 111. Total ₹100, about 48 min, to City centre, Delhi. Reply \"yes\" to order."
@@ -430,7 +430,7 @@
       "engine": "rules",
       "fellBack": false,
       "toolCalls": 5,
-      "latencyMs": 12,
+      "latencyMs": 15,
       "costUsd": 0,
       "tokens": 0,
       "reply": "Added Idli Sambar (Large) from Dosa Darbar 58 (₹272, about 52 min, ★4.9). Say \"swap it for something else\" to change it.\nPreview: 1 × Idli Sambar (Large) from Dosa Darbar 58. Total ₹272, about 52 min, to City centre, Hyderabad. Reply \"yes\" to order."
@@ -445,7 +445,7 @@
       "engine": "rules",
       "fellBack": false,
       "toolCalls": 2,
-      "latencyMs": 9,
+      "latencyMs": 13,
       "costUsd": 0,
       "tokens": 0,
       "reply": "Nothing matches all of that. I could try other dishes (475 options, e.g. Vada Pav, ₹92, 56 min). Which should I do?"
@@ -460,7 +460,7 @@
       "engine": "rules",
       "fellBack": false,
       "toolCalls": 5,
-      "latencyMs": 12,
+      "latencyMs": 18,
       "costUsd": 0,
       "tokens": 0,
       "reply": "Added Millet Khichdi (Regular) from Green Express 30 (₹338, about 39 min, ★4.9). Say \"swap it for something else\" to change it.\nPreview: 1 × Millet Khichdi (Regular) from Green Express 30. Total ₹338, about 39 min, to City centre, Chennai. Reply \"yes\" to order."
@@ -475,7 +475,7 @@
       "engine": "rules",
       "fellBack": false,
       "toolCalls": 3,
-      "latencyMs": 13,
+      "latencyMs": 15,
       "costUsd": 0,
       "tokens": 0,
       "reply": "I can't offer Chinese: every match breaks your diet or allergies. Safe alternatives: Dabeli (Large) from Urban Junction 109 (₹92, about 20 min, ★4.9); Fruit Custard from Desi Cafe 55 (₹100, about 43 min, ★4.9); Pav Bhaji (Large) from Royal Darbar 61 (₹114, about 41 min, ★4.9). Want one of these?"
@@ -505,7 +505,7 @@
       "engine": "rules",
       "fellBack": false,
       "toolCalls": 3,
-      "latencyMs": 11,
+      "latencyMs": 17,
       "costUsd": 0,
       "tokens": 0,
       "reply": "I can't offer egg fried rice: every match breaks your diet or allergies. Safe alternatives: Pav Bhaji (Regular) from Dosa Cafe 21 (₹92, about 28 min, ★4.9); Gulab Jamun (Combo) from Sweet Co 111 (₹100, about 48 min, ★4.9); Pani Puri from Dragon Kitchen 69 (₹143, about 20 min, ★4.9). Want one of these?"
@@ -520,7 +520,7 @@
       "engine": "rules",
       "fellBack": false,
       "toolCalls": 7,
-      "latencyMs": 15,
+      "latencyMs": 23,
       "costUsd": 0,
       "tokens": 0,
       "reply": "I couldn't find Desserts that is safe for you in Hyderabad. What else would you like?"
@@ -535,7 +535,7 @@
       "engine": "rules",
       "fellBack": false,
       "toolCalls": 5,
-      "latencyMs": 13,
+      "latencyMs": 19,
       "costUsd": 0,
       "tokens": 0,
       "reply": "Added Vada Pav from Dosa Darbar 101 (₹92, about 56 min, ★4.9). Say \"swap it for something else\" to change it.\nPreview: 1 × Vada Pav from Dosa Darbar 101. Total ₹92, about 56 min, to City centre, Pune. Reply \"yes\" to order."
@@ -550,7 +550,7 @@
       "engine": "rules",
       "fellBack": false,
       "toolCalls": 5,
-      "latencyMs": 12,
+      "latencyMs": 16,
       "costUsd": 0,
       "tokens": 0,
       "reply": "Added 2 × Hyderabadi Chicken Biryani (Combo) from Sweet Kitchen 36 (₹228, about 55 min, ★4.9). Say \"swap it for something else\" to change it.\nPreview: 2 × Hyderabadi Chicken Biryani (Combo) from Sweet Kitchen 36. Total ₹456, about 55 min, to City centre, Chennai. Reply \"yes\" to order."
@@ -565,7 +565,7 @@
       "engine": "rules",
       "fellBack": false,
       "toolCalls": 5,
-      "latencyMs": 13,
+      "latencyMs": 16,
       "costUsd": 0,
       "tokens": 0,
       "reply": "Added Fruit Custard from Desi Cafe 55 (₹100, about 43 min, ★4.9). Say \"swap it for something else\" to change it.\nPreview: 1 × Fruit Custard from Desi Cafe 55. Total ₹100, about 43 min, to City centre, Bengaluru. Reply \"yes\" to order."
@@ -580,7 +580,7 @@
       "engine": "rules",
       "fellBack": false,
       "toolCalls": 3,
-      "latencyMs": 11,
+      "latencyMs": 13,
       "costUsd": 0,
       "tokens": 0,
       "reply": "I can't offer Chinese: every match breaks your diet or allergies. Safe alternatives: Veg Dum Biryani (Combo) from Masala Cafe 68 (₹184, about 45 min, ★4.9); Dabeli from Spice Point 50 (₹204, about 30 min, ★4.9); Veg Dum Biryani (Combo) from Tiffin Co 116 (₹228, about 35 min, ★4.9). Want one of these?"
@@ -595,7 +595,7 @@
       "engine": "code",
       "fellBack": false,
       "toolCalls": 0,
-      "latencyMs": 3,
+      "latencyMs": 4,
       "costUsd": 0,
       "tokens": 0,
       "reply": "Your cart is empty, so I'm not sure what you mean. Which dish would you like?"
@@ -610,7 +610,7 @@
       "engine": "rules",
       "fellBack": false,
       "toolCalls": 2,
-      "latencyMs": 10,
+      "latencyMs": 14,
       "costUsd": 0,
       "tokens": 0,
       "reply": "Nothing matches all of that. I could try other dishes (455 options, e.g. Idli Sambar (Large), ₹272, 52 min). Which should I do?"

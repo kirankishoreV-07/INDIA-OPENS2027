@@ -11,7 +11,7 @@ function describe(d: any, restaurant: string) {
   return `${d.name} from ${restaurant} (${rupees(d.price)}, about ${d.eta_minutes} min, ★${d.rating})`;
 }
 
-function filtersFor(i: Intent) {
+export function filtersFor(i: Intent) {
   const quantity = i.quantity ?? 1;
   return {
     query: i.dish,

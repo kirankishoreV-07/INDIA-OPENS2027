@@ -18,20 +18,27 @@ export const Icon = ({ name, size = 20 }: { name: "mic" | "sound" | "send" | "ch
 );
 
 /* Original line drawings, chosen from the dish name. */
-const KINDS: [RegExp, string, React.ReactNode][] = [
-  [/dosa|chaat|puri|dabeli|roll|pav|paratha|bhature/i, "#ffd27a", <path key="p" d="M3 16.500 19 5c2 2 2.500 5 1 7.500L5.500 19 3 16.500ZM8 13l2.500 3M12 10l2.500 3" />],
-  [/rasmalai|gulab|custard|brownie|chikki|dessert|sweet/i, "#ffc2cf", <path key="p" d="M5 12h14l-1.500 7h-11L5 12ZM6 12c0-3 2.500-5 6-5s6 2 6 5M12 7V4" />],
-  [/prawn|fish|crab|seafood/i, "#a8dcff", <path key="p" d="M3 12c3-5 10-6 14 0-4 6-11 5-14 0ZM17 12l4-3.500v7L17 12ZM7.500 11h.01" />],
-  [/noodle|manchurian|schezwan|kung|chinese/i, "#ffb59e", <path key="p" d="M4 11h16c0 5-3.500 8-8 8s-8-3-8-8ZM8 11V6M12 11V5M16 11V6M5 4l15 3" />],
-  [/salad|sprout|quinoa|healthy/i, "#c2e9a0", <path key="p" d="M19 5c-9 0-13 4-13 9 0 2.500 2 4.500 4.500 4.500C16 18.500 19 13 19 5ZM5 21c2-5 5-8 9-10" />],
-  [/biryani|rice|khichdi|thali|chicken|mutton|rogan/i, "#ffc46b", <path key="p" d="M3.500 12h17c-.3 4.500-4 7.500-8.500 7.500S3.800 16.500 3.500 12ZM6 12c.5-3.500 3-5.500 6-5.500s5.500 2 6 5.500M10 4c-1 1 1 1.500 0 2.500" />],
+const KINDS: [RegExp, string, string][] = [
+  [/dosa|chaat|puri|dabeli|roll|pav|paratha|bhature/i, "#ffd27a", "M3 17C4 8 12 4 21 6c-1 9-9 14-18 11ZM7 14.500c4-.5 7-3 9-6M6 17.500c5 0 10-3 12.500-8"],
+  [/rasmalai|gulab|custard|brownie|chikki|dessert|sweet/i, "#ffc2cf", "M5 12h14l-1.500 7h-11L5 12ZM6 12c0-3 2.500-5 6-5s6 2 6 5M12 7V4"],
+  [/prawn|fish|crab|seafood/i, "#a8dcff", "M3 12c3-5 10-6 14 0-4 6-11 5-14 0ZM17 12l4-3.500v7L17 12ZM7.500 11h.01"],
+  [/noodle|manchurian|schezwan|kung|chinese/i, "#ffb59e", "M4 11h16c0 5-3.500 8-8 8s-8-3-8-8ZM8 11V6M12 11V5M16 11V6M5 4l15 3"],
+  [/salad|sprout|quinoa|healthy/i, "#c2e9a0", "M19 5c-9 0-13 4-13 9 0 2.500 2 4.500 4.500 4.500C16 18.500 19 13 19 5ZM5 21c2-5 5-8 9-10"],
+  [/biryani|rice|khichdi|thali|chicken|mutton|rogan/i, "#ffc46b", "M3.500 12h17c-.3 4.500-4 7.500-8.500 7.500S3.800 16.500 3.500 12ZM6 12c.5-3.500 3-5.500 6-5.500s5.500 2 6 5.500M10 4c-1 1 1 1.500 0 2.500"],
 ];
 
+const PLAIN: [RegExp, string, string] = [/./, "#ffd9a8", "M5 10h14v5a4 4 0 0 1-4 4H9a4 4 0 0 1-4-4v-5ZM3 10h18M9 6c-1 1 1 1.500 0 2.500M14 5c-1 1 1 2 0 3.500"];
+
+export function artFor(name: string) {
+  const [, tint, path] = KINDS.find(([re]) => re.test(name)) ?? PLAIN;
+  return { tint, path };
+}
+
 export function DishArt({ name, size = 44 }: { name: string; size?: number }) {
-  const [, tint, shape] = KINDS.find(([re]) => re.test(name)) ?? ["", "#ffd9a8", <path key="p" d="M5 10h14v5a4 4 0 0 1-4 4H9a4 4 0 0 1-4-4v-5ZM3 10h18M9 6c-1 1 1 1.500 0 2.500M14 5c-1 1 1 2 0 3.500" />];
+  const { tint, path } = artFor(name);
   return (
-    <span className="art" style={{ width: size, height: size, background: tint as string }}>
-      <svg {...svg(size * 0.64)}>{shape as React.ReactNode}</svg>
+    <span className="art" style={{ width: size, height: size, background: tint }}>
+      <svg {...svg(size * 0.64)}><path d={path} /></svg>
     </span>
   );
 }
@@ -41,7 +48,7 @@ export const Orb = ({ size = 40, busy = false }: { size?: number; busy?: boolean
 );
 
 /** Counts smoothly from the previous value to the new one. */
-export function Money({ value }: { value: number }) {
+export function Money({ value, prefix = "₹" }: { value: number; prefix?: string }) {
   const [shown, setShown] = useState(value);
   const from = useRef(value);
   useEffect(() => {
@@ -60,18 +67,7 @@ export function Money({ value }: { value: number }) {
     const settle = setTimeout(() => { from.current = value; setShown(value); }, 700);
     return () => { cancelAnimationFrame(frame); clearTimeout(settle); };
   }, [value]);
-  return <span className="num">₹{shown}</span>;
-}
-
-export function Confetti() {
-  const colours = ["var(--accent)", "var(--accent-2)", "var(--good)", "#ffd98a"];
-  return (
-    <div className="confetti" aria-hidden>
-      {Array.from({ length: 70 }, (_, i) => (
-        <i key={i} style={{ left: `${(i * 37) % 100}%`, background: colours[i % 4], animationDelay: `${(i % 14) * 45}ms`, "--x": `${((i * 53) % 160) - 80}px`, "--r": `${(i * 97) % 900}deg` } as React.CSSProperties} />
-      ))}
-    </div>
-  );
+  return <span className="num">{prefix}{shown}</span>;
 }
 
 const STAGES = ["PLACED", "ACCEPTED", "PREPARING", "OUT_FOR_DELIVERY", "DELIVERED"];

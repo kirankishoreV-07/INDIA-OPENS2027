@@ -1,7 +1,9 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
 import { api, label } from "./components/api";
-import { Confetti, DishArt, Icon, Money, Orb, Tracker } from "./components/Art";
+import { DishArt, Icon, Money, Orb, Tracker } from "./components/Art";
+import { HoldButton } from "./components/HoldButton";
+import { Thali, type Plate, type PlateDish } from "./components/Thali";
 
 type Item =
   | { kind: "user" | "assistant"; text: string }
@@ -10,8 +12,11 @@ type Item =
   | { kind: "meta"; text: string; live?: boolean }
   | { kind: "track"; order: any };
 
-const HEADLINE = ["Say", "it.", "Genie", "plates", "it", "up."];
-const DISHES = ["Paneer Biryani", "Mysore Masala Dosa", "Rasmalai", "Prawn Curry", "Veg Hakka Noodles", "Quinoa Salad", "Pav Bhaji", "Chocolate Brownie"];
+const FINAL = ["DELIVERED", "CANCELLED"];
+const STATUS_LINE: Record<string, string> = {
+  PLACED: "Sent to the kitchen", ACCEPTED: "The kitchen said yes", PREPARING: "Cooking now", OUT_FOR_DELIVERY: "On the way to you",
+  DELIVERED: "Delivered. Eat while it's hot", CANCELLED: "Order cancelled",
+};
 
 export default function Genie() {
   const [items, setItems] = useState<Item[]>([]);
@@ -22,7 +27,12 @@ export default function Genie() {
   const [voice, setVoice] = useState(false);
   const [listening, setListening] = useState(false);
   const [share, setShare] = useState("");
-  const [party, setParty] = useState(0);
+  const [plate, setPlate] = useState<Plate | null>(null);
+  const [stale, setStale] = useState(false);
+  const [sent, setSent] = useState<string[]>([]);
+  const [serving, setServing] = useState<any>(null);
+  const [clash, setClash] = useState<PlateDish | null>(null);
+  const asked = useRef(0);
   const end = useRef<HTMLDivElement>(null);
   const history = useRef<{ role: "user" | "assistant"; text: string }[]>([]);
   const sources = useRef<EventSource[]>([]);
@@ -31,13 +41,36 @@ export default function Genie() {
   useEffect(() => {
     loadCart();
     api("suggestions").then(setHello).catch(() => {});
+    // Pick up an order that was already on its way before a reload.
+    api("orders").then(([latest]) => { if (latest && !FINAL.includes(latest.status)) follow(latest); }).catch(() => {});
     // Friends may be adding from a group link, so keep the panel fresh.
     const timer = setInterval(loadCart, 6000);
     return () => { clearInterval(timer); sources.current.forEach((s) => s.close()); };
   }, []);
   useEffect(() => {
-    end.current?.scrollIntoView({ behavior: "smooth", block: "nearest" });
-  }, [items]);
+    if (items.length) end.current?.scrollIntoView({ behavior: "smooth", block: "nearest" });
+  }, [items, cart?.items.length]);
+
+  // Re-sort the plate as the person types. Slow answers to old text are ignored.
+  const limits = cart?.excluded_allergens.join() ?? "";
+  useEffect(() => {
+    const turn = ++asked.current;
+    const timer = setTimeout(async () => {
+      try {
+        const messages = [text, ...sent];
+        let next = await api("plate", "POST", { messages, dishes: !plate });
+        if (!next.dishes && next.bowls.length === plate?.dishes.length && next.city === plate?.city) next.dishes = plate!.dishes;
+        else if (!next.dishes) next = await api("plate", "POST", { messages, dishes: true });
+        if (turn !== asked.current) return;
+        setPlate(next);
+        setStale(false);
+      } catch {
+        if (turn === asked.current) setStale(true);
+      }
+    }, plate ? 160 : 0);
+    return () => clearTimeout(timer);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [text, sent, limits]);
 
   const add = (item: Item) => setItems((all) => [...all, item]);
 
@@ -50,8 +83,7 @@ export default function Genie() {
 
   /** Live order status, pushed into the chat and shown on a moving tracker. */
   function follow(order: any) {
-    setParty((n) => n + 1);
-    setTimeout(() => setParty(0), 3200);
+    setServing(order);
     add({ kind: "track", order });
     const source = new EventSource(`/api/orders/${order.order_id}/stream`);
     sources.current.push(source);
@@ -59,6 +91,7 @@ export default function Genie() {
     source.onmessage = (e) => {
       const next = JSON.parse(e.data);
       setItems((all) => all.map((i) => (i.kind === "track" && i.order.order_id === next.order_id ? { kind: "track", order: next } : i)));
+      setServing((now: any) => (now?.order_id === next.order_id ? next : now));
       if (next.status !== last) add({ kind: "meta", live: true, text: `${next.restaurant}: ${label(next.status.toLowerCase())}` });
       last = next.status;
       if (last === "DELIVERED" || last === "CANCELLED") source.close();
@@ -69,6 +102,10 @@ export default function Genie() {
     if (!message.trim() || busy) return;
     setBusy(true);
     setText("");
+    setClash(null);
+    setSent((all) => [message, ...all].slice(0, 6));
+    // Asking for food again puts the menu back on the plate. The order stays tracked in the chat.
+    if (serving && !/\b(where|track|status|cancel|kahan)\b/i.test(message)) setServing(null);
     add({ kind: "user", text: message });
     const replies: string[] = [];
     try {
@@ -103,7 +140,7 @@ export default function Genie() {
             add({ kind: "assistant", text: e.text });
             speak(e.text);
           } else if (e.type === "preview") add({ kind: "preview", preview: e.preview });
-          else if (e.type === "order") follow(e.order);
+          else if (e.type === "order") { follow(e.order); setSent([]); }
           else if (e.type === "done") {
             const who = e.engine === "model" ? "AI model" : e.engine === "rules" ? "built-in planner" : "safety code";
             add({ kind: "meta", text: `${who} · ${e.toolCalls} tool calls · ${(e.ms / 1000).toFixed(1)}s${e.note ? ` · ${e.note}` : ""}` });
@@ -112,7 +149,9 @@ export default function Genie() {
       }
       history.current.push({ role: "user", text: message }, { role: "assistant", text: replies.join("\n") });
     } catch (err) {
-      add({ kind: "assistant", text: (err as Error).message });
+      // A dropped connection says nothing about whether the server finished.
+      const dropped = err instanceof TypeError;
+      add({ kind: "assistant", text: dropped ? "The connection dropped before I could finish. Check My orders before you try again." : (err as Error).message });
     } finally {
       setBusy(false);
       loadCart();
@@ -134,38 +173,49 @@ export default function Genie() {
   const change = (dish_id: string, quantity: number) =>
     api("cart", "POST", { dish_id, quantity, mode: "set" }).then(setCart).catch((e) => add({ kind: "meta", text: e.message }));
 
+  function pick(d: PlateDish, replace_cart = false) {
+    setClash(null);
+    // The limits on screen travel with the dish, so the server applies them too.
+    api("cart", "POST", { dish_id: d.id, quantity: 1, replace_cart, exclude_allergens: plate?.avoiding })
+      .then((c) => { setCart(c); add({ kind: "meta", text: `Added ${d.name} from ${d.restaurant}` }); })
+      .catch((e) => (e.code === "DIFFERENT_RESTAURANT" ? setClash(d) : add({ kind: "meta", text: e.message })));
+  }
+
   const empty = !items.length;
   const count = cart?.items.reduce((n: number, l: any) => n + l.quantity, 0) ?? 0;
   const latestPreview = items.findLast((x) => x.kind === "preview");
+  const kept = plate?.counts.plate ?? 0;
 
   return (
-    <main className="app">
-      {!!party && <Confetti key={party} />}
-      <section>
+    <main className={`table${empty ? "" : " talking"}`}>
+      <section className="stage">
+        <div className="headline" aria-live="polite">
+          {serving ? <h1 key={serving.status}>{STATUS_LINE[serving.status]}</h1>
+            : !plate ? <h1>{stale ? "The menu did not load" : "Laying the table"}</h1>
+            : plate.unclear ? <h1>Which ingredient should I avoid?</h1>
+            : kept ? <h1><Money value={kept} prefix="" /> {kept === 1 ? "dish fits" : "dishes fit"} you</h1>
+            : <h1>Nothing fits yet</h1>}
+          <p className="muted">
+            {serving ? `${serving.restaurant}, ₹${serving.total}, about ${serving.eta_minutes} min in total`
+              : stale ? "The plate is out of date. You can still chat."
+              : plate?.unclear ? "I won't call anything safe until I know."
+              : plate?.relax ? `Loosening ${plate.relax.bowl} alone would bring back ${plate.relax.gives}.`
+              : plate ? `of ${plate.dishes.length} in ${plate.city}. Type and watch the rest get set aside.` : " "}
+          </p>
+        </div>
+        <Thali plate={plate} picks={cart?.items.map((l: any) => l.dish_id) ?? []} order={serving} stale={stale} onAdd={pick} />
+        {!serving && !!plate?.heard.length && <div className="heard"><span className="muted">I heard</span>{plate.heard.map((h) => <span className="pill" key={h}>{h}</span>)}</div>}
+        {serving && FINAL.includes(serving.status) && <div className="heard"><button onClick={() => setServing(null)}>Order something else</button></div>}
+      </section>
+      <section className="talk">
         <div className="chat" aria-live="polite">
           {empty && (
-            <div className="hero">
-              <div className="hero-top">
-                <h1>
-                  {HEADLINE.map((w, i) => (
-                    <span key={i} className={i >= 3 ? "hot" : ""} style={{ animationDelay: `${i * 80}ms` }}>{w}&nbsp;</span>
-                  ))}
-                </h1>
-                <Orb size={92} />
-              </div>
-              <p className="muted">{hello?.line ?? "Ask in English or Hinglish, by typing or speaking."} I never order without your yes.</p>
-              <div className="ideas stagger">
-                {(hello?.chips ?? []).map((c) => (
-                  <button key={c} className="idea" disabled={busy} onClick={() => send(c)}>
-                    <DishArt name={c} /><span>{c}</span>
-                  </button>
-                ))}
-              </div>
-              <div className="ticker" aria-hidden>
-                {[0, 1].map((n) => (
-                  <ul key={n}>{DISHES.map((d) => <li key={d}><DishArt name={d} size={26} />{d}</li>)}</ul>
-                ))}
-              </div>
+            <div className="welcome stagger">
+              <h2>What are you craving?</h2>
+              <p className="muted">{hello?.line ?? "Ask in English or Hinglish, by typing or speaking."} Nothing is ordered until you say so.</p>
+              {(hello?.chips ?? []).map((c) => (
+                <button key={c} className="idea" disabled={busy} onClick={() => send(c)}><DishArt name={c} size={38} /><span>{c}</span></button>
+              ))}
             </div>
           )}
           {items.map((item, i) => {
@@ -220,7 +270,7 @@ export default function Genie() {
                 </ul>
                 {open && (
                   <div className="row">
-                    <button className="primary" disabled={busy} onClick={() => send("yes")}>Yes, order it</button>
+                    <HoldButton disabled={busy} onDone={() => send("yes")}>Hold to order ₹{p.total}</HoldButton>
                     <button disabled={busy} onClick={() => send("no")}>Not yet</button>
                     {p.approval_path && <a href={p.approval_path} target="_blank">Approve first →</a>}
                   </div>
@@ -232,30 +282,16 @@ export default function Genie() {
           <div ref={end} />
         </div>
         <div className="dock">
-          {!!count && <a className="pill cart-jump" href="#cart"><Icon name="cart" size={14} />{count} in cart · ₹{cart.total}</a>}
-          {!empty && (
-            <div className="chips">
-              {["make it two", "something less spicy instead", "where is my order", "my usual"].map((c) => (
-                <button key={c} disabled={busy} onClick={() => send(c)}>{c}</button>
-              ))}
+          {clash && (
+            <div className="clash" role="alert">
+              <span>Your cart is from {cart?.restaurant?.name}. One order, one kitchen.</span>
+              <button className="small primary" onClick={() => pick(clash, true)}>Switch to {clash.restaurant}</button>
+              <button className="small" onClick={() => setClash(null)}>Keep my cart</button>
             </div>
           )}
-          <form className="composer" onSubmit={(e) => { e.preventDefault(); send(text); }}>
-            <input value={text} onChange={(e) => setText(e.target.value)} maxLength={500} placeholder="something spicy under ₹300, no peanuts" aria-label="Message Genie" />
-            <button type="button" className={`icon${listening ? " listening" : ""}`} onClick={listen} aria-pressed={listening} title="Speak your order"><Icon name="mic" /></button>
-            <button type="button" className="icon" onClick={() => setVoice(!voice)} aria-pressed={voice} title="Read replies aloud"><Icon name="sound" /></button>
-            <button className="primary icon" disabled={busy} title="Send"><Icon name="send" /></button>
-          </form>
-        </div>
-      </section>
-      <aside className="side card" id="cart">
-        <div className="spread"><h2><Icon name="cart" /> Your cart</h2>{!!count && <span className="pill" key={count}>{count} item{count > 1 ? "s" : ""}</span>}</div>
-        {!count && (
-          <div className="empty">
-            <DishArt name="thali" size={72} />
-            <p className="muted" style={{ marginTop: ".8rem" }}>Nothing here yet. Ask for a craving and Genie fills it.</p>
-          </div>
-        )}
+          {!!count && (
+            <details className="cart">
+              <summary><Icon name="cart" size={18} /><span key={count}>{count} item{count > 1 ? "s" : ""}</span><Money value={cart.total} /></summary>
         {cart?.restaurant && <p className="muted">{cart.restaurant.name}{cart.eta_minutes && ` · about ${cart.eta_minutes} min`}</p>}
         {cart?.items.map((l: any) => (
           <div className="cart-line" key={l.dish_id + l.eater}>
@@ -291,7 +327,23 @@ export default function Genie() {
           </>
         )}
         {!!cart?.excluded_allergens.length && <p className="muted" style={{ marginTop: ".8rem" }}>Never adding: {cart.excluded_allergens.map(label).join(", ")}</p>}
-      </aside>
+            </details>
+          )}
+          {!empty && (
+            <div className="chips">
+              {["make it two", "something less spicy instead", "where is my order", "my usual"].map((c) => (
+                <button key={c} disabled={busy} onClick={() => send(c)}>{c}</button>
+              ))}
+            </div>
+          )}
+          <form className="composer" onSubmit={(e) => { e.preventDefault(); send(text); }}>
+            <input value={text} onChange={(e) => setText(e.target.value)} maxLength={500} placeholder="something spicy under ₹300, no peanuts" aria-label="Message Genie" />
+            <button type="button" className={`icon${listening ? " listening" : ""}`} onClick={listen} aria-pressed={listening} title="Speak your order"><Icon name="mic" /></button>
+            <button type="button" className="icon" onClick={() => setVoice(!voice)} aria-pressed={voice} title="Read replies aloud"><Icon name="sound" /></button>
+            <button className="primary icon" disabled={busy} title="Send"><Icon name="send" /></button>
+          </form>
+        </div>
+      </section>
     </main>
   );
 }

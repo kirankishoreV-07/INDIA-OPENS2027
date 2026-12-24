@@ -7,7 +7,7 @@ export async function api<T = any>(path: string, method = "GET", body?: unknown)
   const data = await res.json().catch(() => ({}));
   if (!res.ok) {
     if (res.status === 401 && !path.startsWith("auth/")) location.assign(`/login?next=${encodeURIComponent(location.pathname)}`);
-    throw new Error(data.message ?? "Request failed");
+    throw Object.assign(new Error(data.message ?? "Request failed"), { code: data.error });
   }
   return data;
 }

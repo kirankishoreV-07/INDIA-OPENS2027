@@ -11,8 +11,8 @@
 | answeredByModel | 0 |
 | fellBackToRules | 0 |
 | avgToolCalls | 3.58 |
-| medianLatencyMs | 12 |
-| p95LatencyMs | 18 |
+| medianLatencyMs | 16 |
+| p95LatencyMs | 25 |
 | totalTokens | 0 |
 | estimatedCostUsd | 0 |
 

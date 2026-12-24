@@ -6,10 +6,13 @@ Order food from any AI assistant over MCP, or from Twiggy's own chat. Built for 
 
 **Live:** _not deployed yet, see [Deploy](#deploy)_
 
+![The living thali: 500 dishes sorted by allergy, diet, price and craving](docs/thali.jpg)
+
 ## Try it in 30 seconds
 1. Open the app and choose **Try as guest**.
-2. Type `something spicy under 300 that arrives in 45 minutes, no peanuts`.
-3. Read the safety receipt, then say `yes`. Status updates arrive in the chat.
+2. Type, but do not send yet: `200 ke andar teekha`. Watch every dish in the city sort itself, then open a small bowl to see why each one was set aside.
+3. Now send `something spicy under 300 that arrives in 45 minutes, no peanuts`.
+4. Read the safety receipt, then hold the button (or say `yes`). The same grains become the delivery ring.
 
 Then try `make it two`, `200 ke andar teekha khana`, the microphone, **Group order**, and the **Attack lab** page.
 
@@ -68,7 +71,7 @@ All eight have typed input and output schemas.
 | G1–G3 | streamed replies with tool trace, "my usual", live status pushed into chat |
 | Bonus | voice in and out, Hinglish, group orders by link, weather and time suggestions |
 
-**Extras:** safety receipt on every preview, smallest-relaxation suggestions, optional approval lock (a human tap the model cannot fake), attack lab.
+**Extras:** the living thali ([design notes](docs/superpowers/specs/2026-12-24-living-thali-ui.md)), hold to order, safety receipt on every preview, smallest-relaxation suggestions, optional approval lock (a human tap the model cannot fake), attack lab.
 
 ## Evals
 `npm run eval` runs the sample intents through agent → MCP → services → database, then checks the outcome against the dataset, not against what the agent says. Every run starts from a clean in-memory database.

@@ -60,7 +60,7 @@ export interface RestaurantView {
 }
 
 /** Every word of the query must appear in the dish name, cuisine or restaurant name. */
-function matchesText(q: string | undefined, d: Dish, r: Restaurant) {
+export function matchesText(q: string | undefined, d: Dish, r: Restaurant) {
   if (!q) return true;
   const hay = `${d.name} ${r.cuisine} ${r.name}`.toLowerCase();
   return q.toLowerCase().split(/\s+/).filter(Boolean).every((w) => hay.includes(w) || (w.endsWith("s") && hay.includes(w.slice(0, -1))));

@@ -12,6 +12,7 @@ import { addToCart, clearCart, viewCart } from "../services/cart";
 import { allRestaurants, getMenu, searchRestaurants } from "../services/catalog";
 import { groupAdd, groupView, startGroup } from "../services/group";
 import { cancelOrder, decideApproval, getConfirmation, listOrders, placeOrder, previewOrder, trackOrder } from "../services/orders";
+import { sortPlate } from "../services/plate";
 import { suggestions } from "../services/suggest";
 
 const COOKIE = "tg_session";
@@ -205,6 +206,11 @@ const userRoutes: [string, RegExp, Handler][] = [
     const b = await body(req, z.object({ approve: z.boolean() }));
     await decideApproval(user, params[0], b.approve);
     return { ok: true };
+  }],
+  // Sorts every dish in the city for the thali. POST, so what someone types (allergies) stays out of URLs.
+  ["POST", /^plate$/, async ({ req, user }) => {
+    const b = await body(req, z.object({ messages: z.array(z.string().max(500)).max(8).default([]), dishes: z.boolean().default(false) }));
+    return sortPlate(user, b.messages, b.dishes);
   }],
   ["GET", /^suggestions$/, async ({ user }) => suggestions(user)],
   ["POST", /^chat$/, async ({ req, user }) => {
