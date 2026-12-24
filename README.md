@@ -83,7 +83,19 @@ npm run eval -- --engine=rules                    # no model
 npm run eval -- --engine=rules --set=heldout      # paraphrases and Hinglish
 ```
 
-Measured on 24 December 2026 with the **no-model planner**:
+Measured on 24 December 2026.
+
+**With Gemini** (`gemini-3.5-flash-lite`, 40 sample intents):
+
+| Task success | Constraint violations | Avg tool calls | Median latency | p95 latency | Cost for all 40 |
+|---|---|---|---|---|---|
+| 40/40 | 0 | 3.27 | 7.2 s | 16.6 s | $0.098 (about $0.0024 each) |
+
+The model answered 34 of the 40. Code answered the other 6 without a model, by asking a question or refusing to guess. No run fell back to the no-model planner. Cost uses the paid price; the run itself used a free-tier key, and latency excludes time spent waiting on its rate limit. Details: [docs/EVALS-model.md](docs/EVALS-model.md).
+
+On 14 reworded requests Gemini first scored 13/14: it read "do chicken biryani chahiye" as the English word "do", not two. One line in the instructions fixed that and the rerun scored 14/14 ([docs/EVALS-model-heldout.md](docs/EVALS-model-heldout.md)). The 40 sample intents were measured before that line was added.
+
+**Without a model** (built-in planner):
 
 | Set | Task success | Constraint violations | Avg tool calls | Median latency (local) | Model cost |
 |---|---|---|---|---|---|
@@ -91,7 +103,7 @@ Measured on 24 December 2026 with the **no-model planner**:
 | 14 paraphrases, first run | **9/14 (64%)** | **1 (allergen)** | | | $0 |
 | 14 paraphrases, after fixes | 14/14 | 0 | | | $0 |
 
-**Read these honestly.** The planner was written with the 40 samples in view, so 40/40 overstates how well it generalises. The paraphrase set was written afterwards and is the fairer first number: 64%. Once fixes were made against it, it stopped being held out, so 14/14 is a regression check, not a generalisation claim. Results with a model are not measured yet.
+**Read these honestly.** The planner was written with the 40 samples in view, so 40/40 overstates how well it generalises. The paraphrase set was written afterwards and is the fairer first number: 64%. Once fixes were made against it, it stopped being held out, so 14/14 is a regression check, not a generalisation claim.
 
 **The failure that mattered.** "I am lactose intolerant, dinner please" put a dairy dish in the cart: the parser only knew "no dairy" and "allergic to". Fix: recognise intolerances and conditions, and, more important, **fail closed**: if a message sounds like a health restriction that cannot be mapped to an allergen, Genie asks which ingredient to avoid and picks nothing. Also fixed: "chaar plate" read as one plate. One "failure" turned out to be the eval's mistake (no Jain sweet under ₹250 exists in Mumbai).
 
