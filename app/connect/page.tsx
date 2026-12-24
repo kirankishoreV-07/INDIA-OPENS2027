@@ -11,7 +11,7 @@ export default function Connect() {
   }, []);
   const t = token || "YOUR_TOKEN";
   return (
-    <main className="narrow">
+    <main className="narrow stagger">
       <h1>Order from your own AI assistant</h1>
       <p>Twiggy is a remote MCP server at <code>{origin}/mcp</code> (Streamable HTTP, bearer token per user).</p>
       <button className="primary" onClick={() => api("profile/token", "POST").then((r) => setToken(r.token)).catch((e) => setError(e.message))}>Create my token</button>

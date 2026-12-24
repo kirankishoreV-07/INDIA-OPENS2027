@@ -38,8 +38,8 @@ export default function Profile() {
         <label>Delivery address<input value={user.address} maxLength={200} onChange={(e) => setUser({ ...user, address: e.target.value })} /></label>
         <button type="button" onClick={locate} style={{ marginBottom: ".7rem" }}>Use my current location</button>
         <ProfileFields value={user} onChange={(v) => setUser({ ...user, ...v })} />
-        <label className="row">
-          <input type="checkbox" style={{ width: "auto" }} checked={user.approval_lock} onChange={(e) => setUser({ ...user, approval_lock: e.target.checked })} />
+        <label className="check">
+          <input type="checkbox" checked={user.approval_lock} onChange={(e) => setUser({ ...user, approval_lock: e.target.checked })} />
           Approval lock: every order needs my tap on this website, even when an AI assistant asks for it
         </label>
         <button className="primary">Save</button> <span className="muted">{note}</span>

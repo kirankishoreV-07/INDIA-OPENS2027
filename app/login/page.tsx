@@ -2,6 +2,7 @@
 import { useState } from "react";
 import { api } from "../components/api";
 import { ProfileFields, type Food } from "../components/ProfileFields";
+import { DishArt, Orb } from "../components/Art";
 
 export default function Login() {
   const [mode, setMode] = useState<"guest" | "signup" | "login">("guest");
@@ -28,10 +29,19 @@ export default function Login() {
   }
 
   return (
-    <main className="narrow">
-      <h1>Food, ordered by asking.</h1>
-      <p className="muted">Tell Genie what you want. It respects your diet, allergies and budget, and never orders without your yes.</p>
-      <div className="row" style={{ marginBottom: "1rem" }}>
+    <main className="split">
+      <section className="hero stagger">
+        <Orb size={84} />
+        <h1 style={{ marginTop: "1.2rem" }}>Food, ordered by asking.</h1>
+        <p className="muted">Tell Genie what you want. It respects your diet, allergies and budget, and never orders without your yes.</p>
+        <div className="plates" aria-hidden>
+          {[["Paneer Biryani", 6, 18, 104, 0], ["Mysore Masala Dosa", 34, 96, 128, 1.1], ["Rasmalai", 68, 8, 92, 2.2], ["Prawn Curry", 4, 160, 80, 0.6], ["Quinoa Salad", 70, 140, 100, 1.7]].map(([n, x, y, s, d]) => (
+            <div key={n} style={{ left: `${x}%`, top: Number(y), animationDelay: `${d}s` }}><DishArt name={String(n)} size={Number(s)} /></div>
+          ))}
+        </div>
+      </section>
+      <section className="stagger">
+      <div className="tabs">
         {(["guest", "signup", "login"] as const).map((m) => (
           <button key={m} aria-pressed={mode === m} onClick={() => setMode(m)}>
             {m === "guest" ? "Try as guest" : m === "signup" ? "Sign up" : "Log in"}
@@ -47,8 +57,9 @@ export default function Login() {
         )}
         {mode !== "login" && <ProfileFields value={food} onChange={setFood} />}
         {error && <p className="bad">{error}</p>}
-        <button className="primary" disabled={busy}>{mode === "login" ? "Log in" : "Start ordering"}</button>
+        <button className="primary" disabled={busy} style={{ width: "100%" }}>{busy ? "One moment…" : mode === "login" ? "Log in" : "Start ordering"}</button>
       </form>
+      </section>
     </main>
   );
 }

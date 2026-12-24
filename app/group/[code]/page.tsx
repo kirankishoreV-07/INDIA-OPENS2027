@@ -1,6 +1,7 @@
 "use client";
 import { use, useState } from "react";
 import { api } from "../../components/api";
+import { DishArt } from "../../components/Art";
 import { ProfileFields, type Food } from "../../components/ProfileFields";
 
 export default function Group({ params }: { params: Promise<{ code: string }> }) {
@@ -37,12 +38,15 @@ export default function Group({ params }: { params: Promise<{ code: string }> })
         <h3>In the shared cart</h3>
         {view.items.map((i: any, n: number) => <div key={n}>{i.quantity} × {i.name} <span className="pill">{i.eater ?? view.host}</span></div>)}
       </div>
+      <div className="menu-grid stagger">
       {view.dishes.map((d: any) => (
-        <div className="card spread" key={d.id}>
-          <span>{d.name} <span className="muted">₹{d.price} · spice {d.spice_level}/5</span></span>
+        <div className="card lift spread" key={d.id}>
+          <DishArt name={d.name} />
+          <span style={{ marginRight: "auto" }}>{d.name}<br /><span className="muted">₹{d.price} · spice {d.spice_level}/5</span></span>
           <button onClick={() => send({ dish_id: d.id, quantity: 1 })}>Add</button>
         </div>
       ))}
+      </div>
     </main>
   );
 }
