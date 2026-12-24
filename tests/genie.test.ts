@@ -60,6 +60,27 @@ describe("Genie", () => {
     await say("swap the paneer for something less spicy");
     expect(await listOrders(user)).toHaveLength(0);
   });
+  it("asks before raising a stated limit, and that yes does not order", async () => {
+    const user = await make({ budget: 500 });
+    const say = session(user);
+    await say("paneer biryani under 400");
+    const over = await say("make it two");
+    expect(over.text).toContain("Should I raise the limit");
+    expect((await say("no")).text).toContain("keeping your ₹400 limit");
+    const raised = await say("yes");
+    expect(raised.events.some((e) => e.type === "preview")).toBe(true);
+    expect(await listOrders(user)).toHaveLength(0);
+  });
+  it("swaps for a different, milder dish", async () => {
+    const user = await make();
+    const say = session(user);
+    await say("get me a paneer biryani");
+    const before = (await viewCart(user)).items[0];
+    await say("swap the paneer for something less spicy");
+    const after = (await viewCart(user)).items[0];
+    expect(after.name).not.toMatch(/paneer/i);
+    expect(after.spice_level).toBeLessThan(before.spice_level);
+  });
   it("needs two yeses above 2000", async () => {
     const user = await make({ budget: 400 });
     const say = session(user);

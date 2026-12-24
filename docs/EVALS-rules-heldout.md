@@ -12,7 +12,7 @@
 | fellBackToRules | 0 |
 | avgToolCalls | 4.21 |
 | medianLatencyMs | 14 |
-| p95LatencyMs | 64 |
+| p95LatencyMs | 65 |
 | totalTokens | 0 |
 | estimatedCostUsd | 0 |
 

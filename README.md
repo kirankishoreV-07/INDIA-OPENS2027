@@ -86,7 +86,7 @@ Measured on 24 December 2026 with the **no-model planner**:
 
 | Set | Task success | Constraint violations | Avg tool calls | Median latency (local) | Model cost |
 |---|---|---|---|---|---|
-| 40 sample intents | 40/40 | 0 | 3.33 | 12 ms | $0 |
+| 40 sample intents | 40/40 | 0 | 3.58 | 12 ms | $0 |
 | 14 paraphrases, first run | **9/14 (64%)** | **1 (allergen)** | | | $0 |
 | 14 paraphrases, after fixes | 14/14 | 0 | | | $0 |
 
@@ -114,8 +114,8 @@ npm test
 
 ## Deploy
 ```bash
-bash scripts/setup.sh          # Vercel login, project link, Gemini key, Neon database
-npx vercel deploy --prod
+bash scripts/setup.sh          # Vercel login, project link, Gemini key, Neon database, deploy
+npx vercel deploy --prod       # later deploys
 ```
 
 ## Known limits

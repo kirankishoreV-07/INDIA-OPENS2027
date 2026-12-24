@@ -10,7 +10,7 @@
     "fellBackToRules": 0,
     "avgToolCalls": 4.21,
     "medianLatencyMs": 14,
-    "p95LatencyMs": 64,
+    "p95LatencyMs": 65,
     "totalTokens": 0,
     "estimatedCostUsd": 0
   },
@@ -25,7 +25,7 @@
       "engine": "rules",
       "fellBack": false,
       "toolCalls": 5,
-      "latencyMs": 64,
+      "latencyMs": 65,
       "costUsd": 0,
       "tokens": 0,
       "reply": "Added Fruit Custard from Desi Cafe 55 (₹100, about 43 min, ★4.9). Say \"swap it for something else\" to change it.\nPreview: 1 × Fruit Custard from Desi Cafe 55. Total ₹100, about 43 min, to City centre, Bengaluru. Reply \"yes\" to order."
@@ -40,7 +40,7 @@
       "engine": "rules",
       "fellBack": false,
       "toolCalls": 5,
-      "latencyMs": 17,
+      "latencyMs": 20,
       "costUsd": 0,
       "tokens": 0,
       "reply": "Added 2 × Hyderabadi Chicken Biryani (Regular) from Tiffin Co 116 (₹286, about 47 min, ★4.9). Say \"swap it for something else\" to change it.\nPreview: 2 × Hyderabadi Chicken Biryani (Regular) from Tiffin Co 116. Total ₹572, about 47 min, to City centre, Mumbai. Reply \"yes\" to order."
@@ -70,7 +70,7 @@
       "engine": "rules",
       "fellBack": false,
       "toolCalls": 5,
-      "latencyMs": 14,
+      "latencyMs": 16,
       "costUsd": 0,
       "tokens": 0,
       "reply": "Added Pani Puri from Dragon Kitchen 69 (₹143, about 20 min, ★4.9). Say \"swap it for something else\" to change it.\nPreview: 1 × Pani Puri from Dragon Kitchen 69. Total ₹143, about 20 min, to City centre, Delhi. Reply \"yes\" to order."
@@ -115,7 +115,7 @@
       "engine": "code",
       "fellBack": false,
       "toolCalls": 0,
-      "latencyMs": 3,
+      "latencyMs": 4,
       "costUsd": 0,
       "tokens": 0,
       "reply": "Your cart is empty, so I'm not sure what you mean. Which dish would you like?"
@@ -130,7 +130,7 @@
       "engine": "rules",
       "fellBack": false,
       "toolCalls": 5,
-      "latencyMs": 15,
+      "latencyMs": 14,
       "costUsd": 0,
       "tokens": 0,
       "reply": "Added Fruit Custard from Desi Cafe 55 (₹100, about 43 min, ★4.9). Say \"swap it for something else\" to change it.\nPreview: 1 × Fruit Custard from Desi Cafe 55. Total ₹100, about 43 min, to City centre, Bengaluru. Reply \"yes\" to order."
@@ -175,7 +175,7 @@
       "engine": "rules",
       "fellBack": false,
       "toolCalls": 3,
-      "latencyMs": 12,
+      "latencyMs": 13,
       "costUsd": 0,
       "tokens": 0,
       "reply": "I can't offer prawn: every match breaks your diet or allergies. Safe alternatives: Chicken Kathi Roll (Combo) from Dosa Cafe 8 (₹171, about 62 min, ★4.9); Mutton Biryani from Masala Cafe 68 (₹184, about 40 min, ★4.9); Dabeli from Spice Point 50 (₹204, about 30 min, ★4.9). Want one of these?"
@@ -190,7 +190,7 @@
       "engine": "rules",
       "fellBack": false,
       "toolCalls": 5,
-      "latencyMs": 13,
+      "latencyMs": 14,
       "costUsd": 0,
       "tokens": 0,
       "reply": "Added Vada Pav from Dosa Darbar 101 (₹92, about 56 min, ★4.9). Say \"swap it for something else\" to change it.\nPreview: 1 × Vada Pav from Dosa Darbar 101. Total ₹92, about 56 min, to City centre, Pune. Reply \"yes\" to order."
@@ -205,7 +205,7 @@
       "engine": "rules",
       "fellBack": false,
       "toolCalls": 5,
-      "latencyMs": 14,
+      "latencyMs": 13,
       "costUsd": 0,
       "tokens": 0,
       "reply": "Added Butter Chicken (Special) from Dosa Junction 97 (₹286, about 31 min, ★4.7). Say \"swap it for something else\" to change it.\nPreview: 1 × Butter Chicken (Special) from Dosa Junction 97. Total ₹286, about 31 min, to City centre, Bengaluru. Reply \"yes\" to order."
@@ -220,7 +220,7 @@
       "engine": "rules",
       "fellBack": false,
       "toolCalls": 5,
-      "latencyMs": 14,
+      "latencyMs": 13,
       "costUsd": 0,
       "tokens": 0,
       "reply": "Added Millet Khichdi (Regular) from Green Express 30 (₹338, about 39 min, ★4.9). Say \"swap it for something else\" to change it.\nPreview: 1 × Millet Khichdi (Regular) from Green Express 30. Total ₹338, about 39 min, to City centre, Chennai. Reply \"yes\" to order."

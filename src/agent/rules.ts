@@ -57,9 +57,14 @@ export async function runRules(user: User, intent: Intent, call: CallTool): Prom
       return `Removed ${line.name}.`;
     }
     const menu = await call("get_menu", { restaurant_id: cart.restaurant.id });
-    const options = menu.data.dishes
+    const safe = menu.data.dishes
       .filter((d: any) => d.id !== line.dish_id && (intent.spice !== "mild" || d.spice_level < line.spice_level) && (intent.spice !== "hot" || d.spice_level > line.spice_level))
       .sort((a: any, b: any) => Math.abs(a.price - line.unit_price) - Math.abs(b.price - line.unit_price) || b.rating - a.rating);
+    // "Swap the paneer" should not bring back more paneer, unless that is all there is.
+    const different = safe.filter((d: any) => !d.name.toLowerCase().includes(target));
+    const pool = different.length ? different : safe;
+    const affordable = pool.filter((d: any) => !cart.budget || cart.total - line.line_total + d.price * line.quantity <= cart.budget);
+    const options = affordable.length ? affordable : pool;
     if (!options.length) return `I couldn't find a safe swap for ${line.name} at ${cart.restaurant.name}.`;
     await call("add_to_cart", { dish_id: options[0].id, quantity: line.quantity });
     await call("add_to_cart", { dish_id: line.dish_id, quantity: 0, mode: "set" });

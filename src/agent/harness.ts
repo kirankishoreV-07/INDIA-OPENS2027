@@ -50,6 +50,10 @@ const retirePreviews = (user: User) => query("UPDATE confirmations SET genie_yes
 
 async function showPreview(user: User, call: CallTool, emit: Turn["emit"]): Promise<string> {
   const r = await call("preview_order");
+  if (!r.ok && r.data.error === "OVER_BUDGET") {
+    const { total, budget } = await viewCart(user);
+    return `That comes to ₹${total}, over the ₹${budget} limit you gave me. Should I raise the limit to ₹${total}? Say "yes", or tell me what to change.`;
+  }
   if (!r.ok) return r.data.message;
   await retirePreviews(user);
   await query("UPDATE confirmations SET genie_yes=0 WHERE id=$1", [r.data.confirmation_id]);
@@ -139,6 +143,16 @@ export async function runTurn({ user, message, history = [], emit }: Turn) {
     const before = await viewCart(user);
     const question = clarification(intent, !before.items.length, !history.length);
     if (question) return say(question);
+    // Answering "should I raise the limit?". A yes here only leads to a preview, which needs its own yes.
+    const { constraints } = await loadCart(user.id);
+    if (constraints.max_total && before.total > constraints.max_total) {
+      if (isNo(message)) return say(`Okay, I'm keeping your ₹${constraints.max_total} limit. Nothing is ordered. Make it fewer, or name something cheaper.`);
+      if (isYes(message)) {
+        const cart = await loadCart(user.id);
+        cart.constraints.max_total = before.total;
+        await saveCart(user.id, cart);
+      }
+    }
     if ((intent.checkout || isYes(message)) && before.items.length && !intent.dish) return say(await showPreview(user, mcp.call, emit));
 
     // A new message supersedes the old preview: a later "yes" must refer to what is on screen.
