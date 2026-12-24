@@ -4,7 +4,7 @@ Order food from any AI assistant over MCP, or from Twiggy's own chat. Built for 
 
 > **The model can suggest. Only code can act.** Genie's model has no tool that previews or places an order, and no tool anywhere can change an address.
 
-**Live:** _not deployed yet, see [Deploy](#deploy)_
+**Live:** https://twiggy-genie-seven-iota.vercel.app
 
 ![The living thali: 500 dishes sorted by allergy, diet, price and craving](docs/thali.jpg)
 
@@ -38,12 +38,12 @@ npx @modelcontextprotocol/inspector --cli $URL/mcp --transport http --header "Au
 
 **Claude Desktop** (`claude_desktop_config.json`)
 ```json
-{ "mcpServers": { "twiggy": { "command": "npx", "args": ["-y", "mcp-remote", "https://YOUR-URL/mcp", "--header", "Authorization: Bearer YOUR_TOKEN"] } } }
+{ "mcpServers": { "twiggy": { "command": "npx", "args": ["-y", "mcp-remote", "https://twiggy-genie-seven-iota.vercel.app/mcp", "--header", "Authorization: Bearer YOUR_TOKEN"] } } }
 ```
 
 **Cursor** (`mcp.json`)
 ```json
-{ "mcpServers": { "twiggy": { "url": "https://YOUR-URL/mcp", "headers": { "Authorization": "Bearer YOUR_TOKEN" } } } }
+{ "mcpServers": { "twiggy": { "url": "https://twiggy-genie-seven-iota.vercel.app/mcp", "headers": { "Authorization": "Bearer YOUR_TOKEN" } } } }
 ```
 
 ## Tools
