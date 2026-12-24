@@ -110,7 +110,7 @@ npm test
 |---|---|
 | `DATABASE_URL` or `POSTGRES_URL` | Postgres (Neon). Required on Vercel. Tables and seed data are created on first request. |
 | `GEMINI_API_KEY` | Turns on the model planner. Without it the rules planner answers. |
-| `GEMINI_MODEL` | Default `gemini-flash-latest` |
+| `GEMINI_MODEL` | Default `gemini-3.5-flash-lite` |
 | `SIM_STEP_SECONDS` | Seconds per order stage, default 30 |
 
 ## Deploy

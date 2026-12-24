@@ -3,9 +3,9 @@ import { GoogleGenAI, type Content, type Part } from "@google/genai";
 import type { User } from "../domain/types";
 import type { CallTool } from "./mcp";
 
-export const MODEL = () => process.env.GEMINI_MODEL || "gemini-flash-latest";
+export const MODEL = () => process.env.GEMINI_MODEL || "gemini-3.5-flash-lite";
 
-/** USD per million tokens, for the eval report. Override when the model changes. */
+/** USD per million tokens (paid tier, checked 24 Dec 2026), for the eval report. Override when the model changes. */
 const PRICE = () => ({ input: Number(process.env.PRICE_IN_PER_M || 0.3), output: Number(process.env.PRICE_OUT_PER_M || 2.5) });
 
 /** Tools the model may use. Previewing and placing are done by code, never by the model. */
@@ -16,6 +16,8 @@ export interface Usage {
   inputTokens: number;
   outputTokens: number;
   costUsd: number;
+  /** Time spent waiting out rate limits, so the evals can report it apart from real latency. */
+  waitedMs: number;
 }
 
 function system(user: User, cart: unknown, usual: string | null) {
@@ -48,7 +50,7 @@ export interface LlmInput {
 }
 
 export async function runLlm(input: LlmInput): Promise<string> {
-  const ai = new GoogleGenAI({ apiKey: process.env.GEMINI_API_KEY });
+  const ai = new GoogleGenAI({ apiKey: process.env.GEMINI_API_KEY, httpOptions: { timeout: Number(process.env.LLM_TIMEOUT_MS || 15000) } });
   const allowed = MODEL_TOOLS.filter((n) => n !== "cancel_order" || input.allowCancel);
   const functionDeclarations = input.tools
     .filter((t) => allowed.includes(t.name))
@@ -66,6 +68,7 @@ export async function runLlm(input: LlmInput): Promise<string> {
         contents,
         config: { systemInstruction: system(input.user, input.cart, input.usual), tools: [{ functionDeclarations }], temperature: 0.2 },
       }),
+      input.usage,
     );
     const usage = res.usageMetadata;
     const inTokens = usage?.promptTokenCount ?? 0;
@@ -90,7 +93,7 @@ export async function runLlm(input: LlmInput): Promise<string> {
 }
 
 /** Free-tier keys are rate limited; wait briefly and retry before giving up. */
-async function withRetry<T>(fn: () => Promise<T>, tries = Number(process.env.LLM_RETRIES || 2)): Promise<T> {
+async function withRetry<T>(fn: () => Promise<T>, usage: Usage, tries = Number(process.env.LLM_RETRIES || 2)): Promise<T> {
   for (let attempt = 0; ; attempt++) {
     try {
       return await fn();
@@ -99,7 +102,9 @@ async function withRetry<T>(fn: () => Promise<T>, tries = Number(process.env.LLM
       if (attempt >= tries || (status !== 429 && status !== 500 && status !== 503)) throw e;
       const hinted = Number(/retry(?:Delay)?[^\d]{0,12}(\d+(\.\d+)?)s/i.exec(String((e as Error).message))?.[1]);
       const cap = Number(process.env.LLM_MAX_WAIT_MS || 4000);
-      await new Promise((r) => setTimeout(r, Math.min(cap, hinted ? hinted * 1000 : 1500 * 2 ** attempt)));
+      const wait = Math.min(cap, hinted ? hinted * 1000 : 1500 * 2 ** attempt);
+      usage.waitedMs += wait;
+      await new Promise((r) => setTimeout(r, wait));
     }
   }
 }

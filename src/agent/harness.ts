@@ -113,7 +113,7 @@ async function rememberLimits(user: User, intent: Intent) {
 
 export async function runTurn({ user, message, history = [], emit }: Turn) {
   const started = Date.now();
-  const usage: Usage = { calls: 0, inputTokens: 0, outputTokens: 0, costUsd: 0 };
+  const usage: Usage = { calls: 0, inputTokens: 0, outputTokens: 0, costUsd: 0, waitedMs: 0 };
   let toolCalls = 0;
   let engine: "model" | "rules" | "code" = "code";
   let note: string | undefined;

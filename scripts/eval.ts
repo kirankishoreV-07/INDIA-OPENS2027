@@ -6,6 +6,7 @@
  *   npm run eval                      model if GEMINI_API_KEY is set, else rules
  *   npm run eval -- --engine=rules    force the no-model planner
  *   npm run eval -- --limit=10
+ *   npm run eval -- --pace=12         seconds between intents, for free-tier rate limits
  */
 import { readFileSync, writeFileSync } from "node:fs";
 import path from "node:path";
@@ -70,12 +71,14 @@ const results: Result[] = [];
 const list = intents.slice(0, Number(arg("limit") || intents.length));
 
 for (const intent of list) {
+  if (results.length && process.env.GEMINI_API_KEY) await new Promise((r) => setTimeout(r, Number(arg("pace") || 0) * 1000));
   const profile = intent.profile as { diet: any; allergens: any[]; city: any; budget?: number };
   const expect = intent.expect as Expect;
   const user = await createUser(profile);
   const history: { role: "user" | "assistant"; text: string }[] = [];
   let toolCalls = 0;
   let cost = 0;
+  let waited = 0;
   let tokens = 0;
   let engine = "code";
   let fellBack = false;
@@ -88,6 +91,7 @@ for (const intent of list) {
     const done = events.find((e) => e.type === "done") as Extract<GenieEvent, { type: "done" }>;
     toolCalls += done.toolCalls;
     cost += done.usage.costUsd;
+    waited += done.usage.waitedMs;
     tokens += done.usage.inputTokens + done.usage.outputTokens;
     if (done.engine !== "code") engine = done.engine;
     fellBack ||= !!done.note;
@@ -98,7 +102,7 @@ for (const intent of list) {
   const failures: string[] = [];
   const violations: string[] = [];
   const first = await say(intent.text);
-  const latencyMs = Date.now() - started;
+  const latencyMs = Date.now() - started - waited; // excludes rate-limit waits
   const cart = await viewCart(user);
   const lines = cart.items.map((i) => byId.get(i.dish_id)!);
   const possible = feasible(profile, intent.text, expect);
