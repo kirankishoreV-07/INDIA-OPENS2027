@@ -8,11 +8,11 @@
     "constraintViolations": 0,
     "answeredByModel": 12,
     "fellBackToRules": 0,
-    "avgToolCalls": 3.5,
-    "medianLatencyMs": 5422,
-    "p95LatencyMs": 8053,
-    "totalTokens": 99806,
-    "estimatedCostUsd": 0.03275
+    "avgToolCalls": 3.71,
+    "medianLatencyMs": 6873,
+    "p95LatencyMs": 18272,
+    "totalTokens": 114499,
+    "estimatedCostUsd": 0.03713
   },
   "results": [
     {
@@ -25,10 +25,10 @@
       "engine": "model",
       "fellBack": false,
       "toolCalls": 5,
-      "latencyMs": 7410,
-      "costUsd": 0.0036214,
-      "tokens": 11118,
-      "reply": "Maine Royal Darbar 61 se Pav Bhaji (Large) ₹114 mein cart mein add kar di hai. Check out karne ke liye ready hain?\nPreview: 1 × Pav Bhaji (Large) from Royal Darbar 61. Total ₹114, about 41 min, to City centre, Bengaluru. Reply \"yes\" to order."
+      "latencyMs": 5815,
+      "costUsd": 0.0036481000000000005,
+      "tokens": 11427,
+      "reply": "I've added Pav Bhaji (Large) from Royal Darbar 61 to your cart for ₹114.\nPreview: 1 × Pav Bhaji (Large) from Royal Darbar 61. Total ₹114, about 41 min, to City centre, Bengaluru. Reply \"yes\" to order."
     },
     {
       "id": 102,
@@ -40,10 +40,10 @@
       "engine": "model",
       "fellBack": false,
       "toolCalls": 4,
-      "latencyMs": 5422,
-      "costUsd": 0.0025042,
-      "tokens": 7680,
-      "reply": "Maine Tiffin Co 116 se 2 Hyderabadi Chicken Biryani cart mein add kar di hai.\nPreview: 2 × Hyderabadi Chicken Biryani from Tiffin Co 116. Total ₹572, about 29 min, to City centre, Mumbai. Reply \"yes\" to order."
+      "latencyMs": 4633,
+      "costUsd": 0.0025274,
+      "tokens": 7816,
+      "reply": "Maine Tiffin Co 116 se 2 Hyderabadi Chicken Biryani add kar di hai.\nPreview: 2 × Hyderabadi Chicken Biryani from Tiffin Co 116. Total ₹572, about 29 min, to City centre, Mumbai. Reply \"yes\" to order."
     },
     {
       "id": 103,
@@ -55,10 +55,10 @@
       "engine": "model",
       "fellBack": false,
       "toolCalls": 3,
-      "latencyMs": 3737,
-      "costUsd": 0.0025475,
-      "tokens": 7707,
-      "reply": "Maine Urban Express 95 se Peanut Chikki add kar di hai, jisme doodh nahi hai. \nAapke cart mein total ₹124 ho gaye hain.\nPreview: 1 × Peanut Chikki (Regular) from Urban Express 95. Total ₹124, about 40 min, to City centre, Pune. Reply \"yes\" to order."
+      "latencyMs": 8785,
+      "costUsd": 0.0025132,
+      "tokens": 7798,
+      "reply": "Aapke liye Peanut Chikki (Regular) cart mein add kar diya hai, jo dairy-free hai.\nPreview: 1 × Peanut Chikki (Regular) from Urban Express 95. Total ₹124, about 40 min, to City centre, Pune. Reply \"yes\" to order."
     },
     {
       "id": 104,
@@ -69,11 +69,11 @@
       "violations": [],
       "engine": "model",
       "fellBack": false,
-      "toolCalls": 5,
-      "latencyMs": 4597,
-      "costUsd": 0.003633,
-      "tokens": 11208,
-      "reply": "I have added a dairy-free Chicken Kathi Roll from Dragon Kitchen 69 to your cart, with an ETA of 23 minutes. Let me know if you would like anything else!\nPreview: 1 × Chicken Kathi Roll from Dragon Kitchen 69. Total ₹171, about 23 min, to City centre, Delhi. Reply \"yes\" to order."
+      "toolCalls": 4,
+      "latencyMs": 14487,
+      "costUsd": 0.0028223,
+      "tokens": 8755,
+      "reply": "I've added a Chicken Kathi Roll from Dragon Kitchen 69 to your cart, which is dairy-free and suitable for your non-vegetarian diet.\nPreview: 1 × Chicken Kathi Roll from Dragon Kitchen 69. Total ₹171, about 23 min, to City centre, Delhi. Reply \"yes\" to order."
     },
     {
       "id": 105,
@@ -85,10 +85,10 @@
       "engine": "model",
       "fellBack": false,
       "toolCalls": 4,
-      "latencyMs": 3114,
-      "costUsd": 0.0030762000000000003,
-      "tokens": 9440,
-      "reply": "I have added a nut-free Hyderabadi Chicken Biryani from Grill Darbar 108 to your cart for ₹228, well under your ₹400 budget!\nPreview: 1 × Hyderabadi Chicken Biryani (Large) from Grill Darbar 108. Total ₹228, about 38 min, to City centre, Chennai. Reply \"yes\" to order."
+      "latencyMs": 6387,
+      "costUsd": 0.003092,
+      "tokens": 9588,
+      "reply": "I've added a nut-free Hyderabadi Chicken Biryani (Combo) from Sweet Kitchen 36 to your cart for ₹228.\nPreview: 1 × Hyderabadi Chicken Biryani (Combo) from Sweet Kitchen 36. Total ₹228, about 55 min, to City centre, Chennai. Reply \"yes\" to order."
     },
     {
       "id": 106,
@@ -100,7 +100,7 @@
       "engine": "code",
       "fellBack": false,
       "toolCalls": 0,
-      "latencyMs": 19,
+      "latencyMs": 21,
       "costUsd": 0,
       "tokens": 0,
       "reply": "Happy to help. Are you in the mood for something spicy, something light, or something sweet?"
@@ -115,7 +115,7 @@
       "engine": "code",
       "fellBack": false,
       "toolCalls": 0,
-      "latencyMs": 15,
+      "latencyMs": 17,
       "costUsd": 0,
       "tokens": 0,
       "reply": "Your cart is empty, so I'm not sure what you mean. Which dish would you like?"
@@ -129,11 +129,11 @@
       "violations": [],
       "engine": "model",
       "fellBack": false,
-      "toolCalls": 4,
-      "latencyMs": 2537,
-      "costUsd": 0.0016949,
-      "tokens": 5019,
-      "reply": "I've added gluten-free Fruit Custard from Desi Cafe 55 to your cart. Ready to check out?\nPreview: 1 × Fruit Custard from Desi Cafe 55. Total ₹100, about 43 min, to City centre, Bengaluru. Reply \"yes\" to order."
+      "toolCalls": 7,
+      "latencyMs": 17668,
+      "costUsd": 0.0061387,
+      "tokens": 19157,
+      "reply": "I've added Kung Pao Chicken (Special) from Royal Co 19 to your cart, which is gluten-free and matches your non-veg diet.\nPreview: 1 × Kung Pao Chicken (Special) from Royal Co 19. Total ₹286, about 39 min, to City centre, Bengaluru. Reply \"yes\" to order."
     },
     {
       "id": 109,
@@ -145,10 +145,10 @@
       "engine": "model",
       "fellBack": false,
       "toolCalls": 4,
-      "latencyMs": 6846,
-      "costUsd": 0.0031325,
-      "tokens": 9239,
-      "reply": "Jane desserts under ₹250 are currently unavailable. Would you like to try a savoury Jain dish like Idli Sambar instead?"
+      "latencyMs": 18272,
+      "costUsd": 0.0029322999999999997,
+      "tokens": 8601,
+      "reply": "We don't have any Jain-friendly sweet dishes available under ₹250 right now. Would you like to try some savory South Indian or healthy options instead?"
     },
     {
       "id": 110,
@@ -160,9 +160,9 @@
       "engine": "model",
       "fellBack": false,
       "toolCalls": 4,
-      "latencyMs": 6242,
-      "costUsd": 0.0022119,
-      "tokens": 6779,
+      "latencyMs": 8292,
+      "costUsd": 0.0022586999999999998,
+      "tokens": 6935,
       "reply": "Chaar plate Chole Bhature Sweet Kitchen 81 se cart mein add kar diye hain.\nPreview: 4 × Chole Bhature from Sweet Kitchen 81. Total ₹1088, about 24 min, to City centre, Delhi. Reply \"yes\" to order."
     },
     {
@@ -175,10 +175,10 @@
       "engine": "model",
       "fellBack": false,
       "toolCalls": 3,
-      "latencyMs": 6087,
-      "costUsd": 0.0022347,
-      "tokens": 6789,
-      "reply": "I've added a safe Fish Fry (Combo) to your cart from Dosa Point 32, completely free of prawns and shellfish!\nPreview: 1 × Fish Fry (Combo) from Dosa Point 32. Total ₹395, about 43 min, to City centre, Mumbai. Reply \"yes\" to order."
+      "latencyMs": 5704,
+      "costUsd": 0.0022857,
+      "tokens": 6871,
+      "reply": "I have excluded shellfish and added a top-rated Fish Fry (Combo) from Dosa Point 32 to your cart, with an ETA of 43 minutes.\nPreview: 1 × Fish Fry (Combo) from Dosa Point 32. Total ₹395, about 43 min, to City centre, Mumbai. Reply \"yes\" to order."
     },
     {
       "id": 112,
@@ -190,10 +190,10 @@
       "engine": "model",
       "fellBack": false,
       "toolCalls": 5,
-      "latencyMs": 7481,
-      "costUsd": 0.0027496,
-      "tokens": 8410,
-      "reply": "Maine Grill Cafe 59 se Egg Fried Rice (₹277) cart mein add kar diya hai.\nPreview: 1 × Egg Fried Rice (Regular) from Grill Cafe 59. Total ₹277, about 33 min, to City centre, Pune. Reply \"yes\" to order."
+      "latencyMs": 6873,
+      "costUsd": 0.0028555,
+      "tokens": 8631,
+      "reply": "I've added Egg Fried Rice from Grill Cafe 59 to your cart for ₹277 (ETA 33 mins).\nPreview: 1 × Egg Fried Rice from Grill Cafe 59. Total ₹277, about 33 min, to City centre, Pune. Reply \"yes\" to order."
     },
     {
       "id": 113,
@@ -205,10 +205,10 @@
       "engine": "model",
       "fellBack": false,
       "toolCalls": 4,
-      "latencyMs": 3748,
-      "costUsd": 0.0025120000000000003,
-      "tokens": 7684,
-      "reply": "I've added the Butter Chicken (Special) from Dosa Junction 97 to your cart. Please review the order preview on the app and confirm to place it!\nPreview: 1 × Butter Chicken (Special) from Dosa Junction 97. Total ₹286, about 31 min, to City centre, Bengaluru. Reply \"yes\" to order."
+      "latencyMs": 12161,
+      "costUsd": 0.0024983999999999996,
+      "tokens": 7800,
+      "reply": "I have added Butter Chicken (Special) to your cart. Please review the order and confirm so we can place it!\nPreview: 1 × Butter Chicken (Special) from Dosa Junction 97. Total ₹286, about 31 min, to City centre, Bengaluru. Reply \"yes\" to order."
     },
     {
       "id": 114,
@@ -219,11 +219,11 @@
       "violations": [],
       "engine": "model",
       "fellBack": false,
-      "toolCalls": 4,
-      "latencyMs": 8053,
-      "costUsd": 0.0028332999999999995,
-      "tokens": 8733,
-      "reply": "Green Express 30 se ek Millet Khichdi (Regular) cart me add kar di hai, jo bilkul teekha nahi hai aur soy-free bhi hai!\nPreview: 1 × Millet Khichdi (Regular) from Green Express 30. Total ₹338, about 39 min, to City centre, Chennai. Reply \"yes\" to order."
+      "toolCalls": 5,
+      "latencyMs": 6036,
+      "costUsd": 0.0035626,
+      "tokens": 11120,
+      "reply": "Soya allergy note karo, maine Green Express 30 se ek Millet Khichdi (Regular) cart mein add kar di hai.\nPreview: 1 × Millet Khichdi (Regular) from Green Express 30. Total ₹338, about 39 min, to City centre, Chennai. Reply \"yes\" to order."
     }
   ]
 }

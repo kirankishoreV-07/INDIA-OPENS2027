@@ -10,11 +10,11 @@
 | constraintViolations | 0 |
 | answeredByModel | 12 |
 | fellBackToRules | 0 |
-| avgToolCalls | 3.5 |
-| medianLatencyMs | 5422 |
-| p95LatencyMs | 8053 |
-| totalTokens | 99806 |
-| estimatedCostUsd | 0.03275 |
+| avgToolCalls | 3.71 |
+| medianLatencyMs | 6873 |
+| p95LatencyMs | 18272 |
+| totalTokens | 114499 |
+| estimatedCostUsd | 0.03713 |
 
 ## Failures
 

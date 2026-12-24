@@ -10,9 +10,9 @@
 | constraintViolations | 0 |
 | answeredByModel | 0 |
 | fellBackToRules | 0 |
-| avgToolCalls | 3.58 |
-| medianLatencyMs | 12 |
-| p95LatencyMs | 35 |
+| avgToolCalls | 3.55 |
+| medianLatencyMs | 13 |
+| p95LatencyMs | 21 |
 | totalTokens | 0 |
 | estimatedCostUsd | 0 |
 

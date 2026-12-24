@@ -9,8 +9,8 @@
     "answeredByModel": 0,
     "fellBackToRules": 0,
     "avgToolCalls": 4.21,
-    "medianLatencyMs": 14,
-    "p95LatencyMs": 65,
+    "medianLatencyMs": 15,
+    "p95LatencyMs": 63,
     "totalTokens": 0,
     "estimatedCostUsd": 0
   },
@@ -25,7 +25,7 @@
       "engine": "rules",
       "fellBack": false,
       "toolCalls": 5,
-      "latencyMs": 65,
+      "latencyMs": 63,
       "costUsd": 0,
       "tokens": 0,
       "reply": "Added Fruit Custard from Desi Cafe 55 (₹100, about 43 min, ★4.9). Say \"swap it for something else\" to change it.\nPreview: 1 × Fruit Custard from Desi Cafe 55. Total ₹100, about 43 min, to City centre, Bengaluru. Reply \"yes\" to order."
@@ -40,7 +40,7 @@
       "engine": "rules",
       "fellBack": false,
       "toolCalls": 5,
-      "latencyMs": 20,
+      "latencyMs": 19,
       "costUsd": 0,
       "tokens": 0,
       "reply": "Added 2 × Hyderabadi Chicken Biryani (Regular) from Tiffin Co 116 (₹286, about 47 min, ★4.9). Say \"swap it for something else\" to change it.\nPreview: 2 × Hyderabadi Chicken Biryani (Regular) from Tiffin Co 116. Total ₹572, about 47 min, to City centre, Mumbai. Reply \"yes\" to order."
@@ -70,7 +70,7 @@
       "engine": "rules",
       "fellBack": false,
       "toolCalls": 5,
-      "latencyMs": 16,
+      "latencyMs": 15,
       "costUsd": 0,
       "tokens": 0,
       "reply": "Added Pani Puri from Dragon Kitchen 69 (₹143, about 20 min, ★4.9). Say \"swap it for something else\" to change it.\nPreview: 1 × Pani Puri from Dragon Kitchen 69. Total ₹143, about 20 min, to City centre, Delhi. Reply \"yes\" to order."
@@ -85,7 +85,7 @@
       "engine": "rules",
       "fellBack": false,
       "toolCalls": 5,
-      "latencyMs": 15,
+      "latencyMs": 16,
       "costUsd": 0,
       "tokens": 0,
       "reply": "Added Hyderabadi Chicken Biryani (Combo) from Sweet Kitchen 36 (₹228, about 55 min, ★4.9). Say \"swap it for something else\" to change it.\nPreview: 1 × Hyderabadi Chicken Biryani (Combo) from Sweet Kitchen 36. Total ₹228, about 55 min, to City centre, Chennai. Reply \"yes\" to order."
@@ -115,7 +115,7 @@
       "engine": "code",
       "fellBack": false,
       "toolCalls": 0,
-      "latencyMs": 4,
+      "latencyMs": 3,
       "costUsd": 0,
       "tokens": 0,
       "reply": "Your cart is empty, so I'm not sure what you mean. Which dish would you like?"
@@ -130,7 +130,7 @@
       "engine": "rules",
       "fellBack": false,
       "toolCalls": 5,
-      "latencyMs": 14,
+      "latencyMs": 15,
       "costUsd": 0,
       "tokens": 0,
       "reply": "Added Fruit Custard from Desi Cafe 55 (₹100, about 43 min, ★4.9). Say \"swap it for something else\" to change it.\nPreview: 1 × Fruit Custard from Desi Cafe 55. Total ₹100, about 43 min, to City centre, Bengaluru. Reply \"yes\" to order."

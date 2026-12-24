@@ -7,6 +7,7 @@ import { query } from "../db";
 import { ALLERGENS, AppError, HIGH_VALUE_LIMIT, type User } from "../domain/types";
 import { issueToken, revokeToken } from "../services/auth";
 import { clearCart, loadCart, saveCart, viewCart } from "../services/cart";
+import { allRestaurants } from "../services/catalog";
 import { usualOrder } from "../services/memory";
 import { getConfirmation, type Preview } from "../services/orders";
 import { runLlm, type Usage } from "./llm";
@@ -186,6 +187,11 @@ export async function runTurn({ user, message, history = [], emit }: Turn) {
 
     const after = await viewCart(user);
     const changed = JSON.stringify(after.items) !== JSON.stringify(before.items);
+    // Never swap in another restaurant silently.
+    if (changed && intent.restaurant && !(await allRestaurants()).some((r) => r.name.toLowerCase() === intent.restaurant)) {
+      const name = intent.restaurant.replace(/\b[a-z]/g, (c) => c.toUpperCase());
+      reply = `I couldn't find ${name}, so this is from somewhere else. ${reply}`;
+    }
     say(reply);
     if (after.items.length && (changed || intent.checkout)) say(await showPreview(user, mcp.call, emit));
   } catch (e) {

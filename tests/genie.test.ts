@@ -121,4 +121,8 @@ describe("allergies said in other words", () => {
     expect(r.text).toMatch(/which ingredient/i);
     expect((await viewCart(user)).items).toHaveLength(0);
   });
+  it("says so when a named restaurant does not exist, instead of swapping it silently", async () => {
+    const say = session(await make());
+    expect((await say("order from Spice House 7, whatever they recommend")).text).toContain("couldn't find Spice House 7");
+  });
 });

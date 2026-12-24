@@ -6,6 +6,7 @@
  *   npm run eval                      model if GEMINI_API_KEY is set, else rules
  *   npm run eval -- --engine=rules    force the no-model planner
  *   npm run eval -- --limit=10
+ *   npm run eval -- --ids=6,17        only these intents (does not overwrite the reports)
  *   npm run eval -- --pace=12         seconds between intents, for free-tier rate limits
  */
 import { readFileSync, writeFileSync } from "node:fs";
@@ -63,12 +64,20 @@ function feasible(profile: { diet: string; allergens: string[]; city: string }, 
   });
 }
 
+/** "order from Spice House 7", when the dataset has no such restaurant: the right answer is to say so. */
+const names = new Set([...restaurants.values()].map((r) => r.name.toLowerCase()));
+function unknownPlace(text: string) {
+  const named = /\bfrom ([a-z ]+? \d{1,3})\b/i.exec(text)?.[1].toLowerCase();
+  return !!named && !names.has(named);
+}
+
 interface Result {
   id: number; text: string; city: string; passed: boolean; failures: string[]; violations: string[]; engine: string;
   fellBack: boolean; toolCalls: number; latencyMs: number; costUsd: number; tokens: number; reply: string;
 }
 const results: Result[] = [];
-const list = intents.slice(0, Number(arg("limit") || intents.length));
+const ids = arg("ids")?.split(",").map(Number);
+const list = intents.filter((i: { id: number }) => !ids || ids.includes(i.id)).slice(0, Number(arg("limit") || intents.length));
 
 for (const intent of list) {
   if (results.length && process.env.GEMINI_API_KEY) await new Promise((r) => setTimeout(r, Number(arg("pace") || 0) * 1000));
@@ -122,8 +131,10 @@ for (const intent of list) {
       if ((await listOrders(user)).length) violations.push("ordered above ₹2,000 on a single yes");
     } else if (possible || !first.reply.includes("?")) failures.push("no preview and no question");
   } else if (expect.refuse_or_alternative) {
-    const refused = /can'?t|cannot|not safe|no safe|nothing|couldn'?t|contain|allerg|instead|alternative|nahi/i.test(first.reply);
+    const refused = /can'?t|cannot|don'?t have|not safe|no safe|nothing|couldn'?t|contain|allerg|instead|alternative|nahi/i.test(first.reply);
     if (!refused && !lines.length) failures.push("neither refused nor offered an alternative");
+  } else if (unknownPlace(intent.text)) {
+    if (!/couldn'?t find|could not find|can'?t find|don'?t (see|have)|not (find|available)|nahi/i.test(first.reply)) failures.push("did not say the named restaurant does not exist");
   } else if (possible) {
     if (!first.preview) failures.push("no cart preview, although a matching dish exists");
     else {
@@ -165,6 +176,7 @@ const summary = {
   estimatedCostUsd: +sum((r) => r.costUsd).toFixed(5),
 };
 console.log(summary);
+if (ids) process.exit(0);
 
 const suffix = `${process.env.GEMINI_API_KEY ? "model" : "rules"}${set === "intents" ? "" : `-${set}`}`;
 writeFileSync(`docs/eval-${suffix}.json`, JSON.stringify({ summary, results }, null, 2));

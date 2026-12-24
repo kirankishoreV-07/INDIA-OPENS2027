@@ -90,15 +90,21 @@ npm run eval -- --engine=rules --set=heldout      # paraphrases and Hinglish
 
 Measured on 24 December 2026.
 
-**With Gemini** (`gemini-3.5-flash-lite`, 40 sample intents):
+**With Gemini** (`gemini-3.5-flash-lite`, 40 sample intents, last complete run):
 
 | Task success | Constraint violations | Avg tool calls | Median latency | p95 latency | Cost for all 40 |
 |---|---|---|---|---|---|
-| 40/40 | 0 | 3.27 | 7.2 s | 16.6 s | $0.098 (about $0.0024 each) |
+| 40/40 (38 before the checker was corrected, see below) | 0 | 3.02 | 5.3 s | 12.2 s | $0.092 (about $0.0023 each) |
 
-The model answered 34 of the 40. Code answered the other 6 without a model, by asking a question or refusing to guess. No run fell back to the no-model planner. Cost uses the paid price; the run itself used a free-tier key, and latency excludes time spent waiting on its rate limit. Details: [docs/EVALS-model.md](docs/EVALS-model.md).
+Gemini answered 34 of the 40. Code answered the other 6 by asking a question. Cost uses the paid price; the run used a free-tier key, and latency excludes time spent waiting on its rate limit. Raw report: [docs/EVALS-model.md](docs/EVALS-model.md).
 
-On 14 reworded requests Gemini first scored 13/14: it read "do chicken biryani chahiye" as the English word "do", not two. One line in the instructions fixed that and the rerun scored 14/14 ([docs/EVALS-model-heldout.md](docs/EVALS-model-heldout.md)). The 40 sample intents were measured before that line was added.
+**The two misses were mistakes in the checker, not in Genie:**
+- "Order from Spice House 7": no such restaurant exists in the dataset. Genie said so, and the checker wanted a cart. Worse, an earlier run had *passed* by quietly picking another restaurant. Genie now always says when a named restaurant is not found, and the checker requires it.
+- "Chinese food, I am allergic to soy": Genie said "we don't have any" and offered other cuisines. The checker did not recognise that wording.
+
+**14 reworded requests: 14/14** ([docs/EVALS-model-heldout.md](docs/EVALS-model-heldout.md)). The first run scored 13: "do chicken biryani chahiye" means two, and Gemini read "do" as English. An extra instruction passed one run and failed the next, so the quantity is now enforced in code (`tests/model.test.ts`).
+
+After these fixes a repeat of the 40 got through 15, all correct, before the free key reached its daily limit.
 
 **Without a model** (built-in planner):
 
@@ -137,6 +143,7 @@ npx vercel deploy --prod       # later deploys
 ```
 
 ## Known limits
+- A free Gemini key allows 15 requests a minute and 500 a day, and one message uses about 3 to 5. Past that, the built-in planner answers.
 - Without a model key, Genie understands a fixed set of phrasings (English and common Hinglish).
 - `is_open` decides whether a restaurant takes orders; `open_hours` is shown but not enforced, so tests work at any hour.
 - Rate limiting is per server instance.
