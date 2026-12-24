@@ -8,6 +8,11 @@ Order food from any AI assistant over MCP, or from Twiggy's own chat. Built for 
 
 ![The living thali: 500 dishes sorted by allergy, diet, price and craving](docs/thali.jpg)
 
+## Architecture
+![Architecture: the web app, Genie and any AI assistant all reach the same services, order gate and database](docs/architecture.png)
+
+The website, Genie's chat and outside AI assistants are three ways in, and all of them call the same services. Every order passes the same gate: a one-time id from a preview, valid for 5 minutes, for that exact cart, with every safety rule checked again. How it works, step by step: [ARCHITECTURE.md](ARCHITECTURE.md).
+
 ## Try it in 30 seconds
 1. Open the app and choose **Try as guest**.
 2. Type, but do not send yet: `200 ke andar teekha`. Watch every dish in the city sort itself, then open a small bowl to see why each one was set aside.
