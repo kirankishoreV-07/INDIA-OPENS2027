@@ -20,6 +20,7 @@ Then try `make it two`, `200 ke andar teekha khana`, the microphone, **Group ord
 `POST /api/eval/token` creates a fresh user with the given profile:
 
 ```bash
+URL=https://twiggy-genie-seven-iota.vercel.app
 curl -s -X POST $URL/api/eval/token -H 'Content-Type: application/json' \
   -d '{"diet":"veg","allergens":["peanut"],"city":"Bengaluru","budget":500}'
 # {"token":"tg_..."}
