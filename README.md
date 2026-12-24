@@ -6,6 +6,12 @@ Order food from any AI assistant over MCP, or from Twiggy's own chat. Built for 
 
 **Live:** https://twiggy-genie-seven-iota.vercel.app
 
+## Watch the film (1 min 48 s, with sound)
+
+https://github.com/user-attachments/assets/4f724abf-70c9-4277-8f04-fae66f2c8fcf
+
+[Full quality, 1080p at 60 fps](https://github.com/kirankishoreV-07/INDIA-OPENS2027/releases/download/film/twiggy-genie-film.mp4) (115 MB download). The app footage is from the live site; the delivery is a 2-minute simulation, sped up.
+
 ![The living thali: 500 dishes sorted by allergy, diet, price and craving](docs/thali.jpg)
 
 ## Architecture
