@@ -25,9 +25,17 @@ async function connect(): Promise<Db> {
     const lite = new PGlite();
     db = { query: async (text, params = []) => (await lite.query(text, params)).rows as never };
   }
-  for (const statement of SCHEMA) await db.query(statement);
-  await seed(db);
-  return db;
+  // Two cold starts can create the same table at once; the loser just tries again.
+  for (let attempt = 1; ; attempt++) {
+    try {
+      for (const statement of SCHEMA) await db.query(statement);
+      await seed(db);
+      return db;
+    } catch (e) {
+      if (attempt >= 4) throw e;
+      await new Promise((r) => setTimeout(r, 300 * attempt));
+    }
+  }
 }
 
 export function getDb(): Promise<Db> {
