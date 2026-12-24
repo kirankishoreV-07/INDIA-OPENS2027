@@ -20,17 +20,19 @@ export interface Usage {
   waitedMs: number;
 }
 
-function system(user: User, cart: unknown, usual: string | null) {
-  return `You are Genie, the ordering assistant of Twiggy, a food delivery app in India. Reply in the user's language (English or Hinglish), in one to three short sentences.
+function system(user: User, cart: unknown, usual: string | null, quantity?: number) {
+  return `You are Genie, the ordering assistant of Twiggy, a food delivery app in India. Reply in English, in one to three short sentences. Use Hinglish only when the user's latest message is itself in Hinglish.
 
 User: diet ${user.diet}; allergies ${user.allergens.join(", ") || "none"}; city ${user.city}; usual budget ${user.budget ? `₹${user.budget}` : "not set"}.
 Current cart: ${JSON.stringify(cart)}
 ${usual ? `Their usual order: ${usual}` : ""}
+${quantity ? `Quantity they asked for: ${quantity}` : ""}
 
 How to work:
 - Act. If the request says enough to choose, search, pick the best safe match and add it to the cart. Do not ask the user to pick from a list.
 - Ask one short question only when you truly cannot choose.
 - Edit with add_to_cart: mode "set" changes a quantity, quantity 0 removes. To swap, add the new dish then remove the old one.
+- "Light", "healthy" or "mild" food means max_spice 2 or 3 in the search. Describe a dish only by what the search returned.
 - In Hinglish, Hindi number words before a dish are quantities: ek 1, do 2, teen 3, char 4, paanch 5. "do dosa chahiye" means two dosas, not the English verb "do".
 - Keep search queries short: a dish word or a cuisine, not a sentence.
 - If nothing safe matches, say so plainly and offer the closest safe alternative. Use the search suggestions and ask before relaxing a limit.
@@ -44,6 +46,8 @@ export interface LlmInput {
   history: { role: "user" | "assistant"; text: string }[];
   cart: unknown;
   usual: string | null;
+  /** Read from the message by code, e.g. "do biryani" is two. */
+  quantity?: number;
   tools: { name: string; description?: string; inputSchema: unknown }[];
   call: CallTool;
   allowCancel: boolean;
@@ -67,7 +71,7 @@ export async function runLlm(input: LlmInput): Promise<string> {
       ai.models.generateContent({
         model: MODEL(),
         contents,
-        config: { systemInstruction: system(input.user, input.cart, input.usual), tools: [{ functionDeclarations }], temperature: 0.2 },
+        config: { systemInstruction: system(input.user, input.cart, input.usual, input.quantity), tools: [{ functionDeclarations }], temperature: 0.2 },
       }),
       input.usage,
     );

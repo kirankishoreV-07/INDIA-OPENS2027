@@ -74,6 +74,8 @@ Decided in code first (`harness.ts`):
 | Plain yes and an open preview | order (no model involved) |
 | Anything else | planner picks food, code shows the preview |
 
+A quantity in the message ("do biryani" is two) is also read by code. Gemini is told the number, and if a new one-dish cart comes back different, code corrects it. An instruction alone passed one eval run and failed the next.
+
 ## Untrusted text
 Restaurant descriptions and names (and friends' names in group orders) are untrusted. Sanitising drops suspicious sentences, but it is a filter and can be bypassed, so it is the last layer, not the defence. The defence is capability: no tool changes addresses, open/closed comes from a column, and ordering needs the flow above.
 

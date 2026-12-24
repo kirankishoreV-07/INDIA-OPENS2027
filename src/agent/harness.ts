@@ -165,9 +165,15 @@ export async function runTurn({ user, message, history = [], emit }: Turn) {
         reply = await runLlm({
           user, message, history: history.slice(-8), cart: before, tools: mcp.tools, call: mcp.call,
           usual: usual ? `${usual.items.map((i) => `${i.name} (${i.dish_id})`).join(", ")} from ${usual.restaurant}` : null,
+          quantity: intent.quantity,
           allowCancel: !!intent.cancel || /\bcancel\b/i.test(message), usage,
         });
         engine = "model";
+        // The quantity is a stated limit too: if the model got it wrong on a fresh one-dish cart, code corrects it.
+        const [only, ...others] = (await viewCart(user)).items;
+        if (intent.quantity && !before.items.length && only && !others.length && only.quantity !== intent.quantity) {
+          await mcp.call("add_to_cart", { dish_id: only.dish_id, quantity: intent.quantity, mode: "set" });
+        }
       } catch (e) {
         console.error("model failed", (e as Error).message);
         note = `The model was unavailable (${(e as { status?: number }).status ?? "error"}), so the built-in planner answered.`;
